@@ -47,3 +47,5 @@
 
 ## [2026-11-29] query | 新建 [[03.Engineering/Common_Area/Linux/Linux 发行版选型（个人开发主机）]]：从「个人本地主机跑 opencode/DSH」场景提纯出发行版决策表——Debian 13 为无独显+桌面+agent 宿主的默认解，Ubuntu 26.04 留给独显/本地模型，Fedora 44 条件与 SELinux/Playwright 代价，Arch 不作宿主；关键判断（Node 需 ≥24.9 须用户级、Playwright 依赖、landlock ≥6.2、agent 不塞 Docker 而裸跑 + landlock、桌面选 KDE 不选 GNOME）；原文落 `98.Raw/2026-11-29-linux主机选型与迁移.md`
 ## [2026-11-29] query | 新建 [[03.Engineering/Common_Area/Linux/Linux 主机落地清单（分区·固件·NTFS·迁移）]]：128G SSD 分区（1G EFI / 8G swap / 45G root / 剩余 home，≈40:60）、UEFI+GPT vs Legacy+MBR 判断与两套分区、保留 Windows NTFS 数据盘（ntfs3 挂载 + 三个坑 + restic 仓库可行性）、稳定性七层、公网只走 Tailscale 不开端口映射、Windows→Debian 六阶段迁移清单与三个「装完才后悔」点；同源 raw
+
+## [2026-11-29] query | 新建 [[03.Engineering/Common_Area/Linux/LVM + ext4 安全配置]]：回答「使用整个硬盘并配置 LVM」的含义（PV/VG/LV 三层、优点与代价、单盘个人机应选 Manual）、装完能否重划 `/` 与 `/home`（ext4 裸分区相邻时等于备份+重建，LVM/btrfs 才容易改）、以及 LVM+ext4 安全配置三原则（VG 留 10–15% 空闲、扩缩顺序、变更前快照）与基础配置（fstab 用 `/dev/vg0/*`、fstrim.timer、`issue_discards`、备份 `/etc/lvm/backup`、initramfs 含 lvm）和三个坑（先 lvreduce 后缩 fs / thin pool / `/boot` 放 LVM）；原文落 `98.Raw/2026-11-29-lvm-ext4-安全配置.md`；落地清单分区节补 LVM 入口，03.Engineering/MOC 同步

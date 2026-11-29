@@ -32,6 +32,8 @@ source: 98.Raw/2026-11-29-linux主机选型与迁移.md
 - 文件系统 **ext4 首选**；btrfs 要开 `compress=zstd` 且定期 balance，否则小盘空间更紧。
 - 装完：`df -h`、`apt clean`、`journalctl --vacuum-size=200M`。
 
+> **LVM 版本**：若装的是「LVM + ext4」（`/` 与 `/home` 各一个 LV），分区比例不变，但运维要点不同——留 10–15% VG 空闲、扩缩顺序、快照与 TRIM 见 [[03.Engineering/Common_Area/Linux/LVM + ext4 安全配置|LVM + ext4 安全配置]]。
+
 ## 二、固件与分区表
 
 **EFI/MBR 不是同类项**：两个维度——固件（UEFI vs Legacy BIOS）与分区表（GPT vs MBR）。

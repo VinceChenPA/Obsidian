@@ -52,3 +52,4 @@
 - [[03.Engineering/Common_Area/Linux/opencode-webfetch-v4-repair|opencode DeepSeek V4 配置 & webfetch 修复]]
 - [[03.Engineering/Common_Area/Linux/Linux 发行版选型（个人开发主机）|Linux 发行版选型（个人开发主机）]]
 - [[03.Engineering/Common_Area/Linux/Linux 主机落地清单（分区·固件·NTFS·迁移）|Linux 主机落地清单（分区·固件·NTFS·迁移）]]
+- [[03.Engineering/Common_Area/Linux/LVM + ext4 安全配置|LVM + ext4 安全配置]]
