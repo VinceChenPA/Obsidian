@@ -11,13 +11,15 @@
 
 ## 双 harness 协作（OpenCode / DSH）
 
-- 本库同时被 OpenCode 与 DSH 使用，两者都以库根为会话工作目录；规则只以本文件为准
-- **同一时间只允许一个 harness 执行写操作**，另一个只读或等待
-- 写操作固定顺序：`git pull --ff-only` → 编辑 → `git commit` → `git push`
-- 推送被拒说明对方已有新提交：`git pull --rebase` 解决后再推；**永不 `git push --force`**
+本库有三份副本，彼此只通过 git 同步：主库（Obsidian 客户端使用）、OpenCode 副本（其工作区内的克隆）、DSH 副本（其工作区内的克隆）。
+
+- 只写**当前会话所在的那一份**；不要去写另一份副本或主库
+- 开工前 `git pull --ff-only`，收尾 `git commit` → `git push`
+- 推送被拒说明别处已有新提交：`git pull --rebase` 解决后再推；**永不 `git push --force`**
 - `log.md` 只在文件末尾追加一行，不重排、不改历史条目；rebase 冲突时两条都保留
 - `98.Raw/` 仍然只读；`quicknote.md` 由执行写操作的一方消化
-- DSH 的写入边界是**建会话时记录的库根**，会话内 `cd` 不会扩大它；DSH 必须新建以库根为 cwd 的会话
+- 只同步 git 跟踪的内容；`.obsidian/`、`.trash/` 不跨副本
+- DSH 的写入边界是建会话时记录的目录，会话内 `cd` 不会扩大它；DSH 必须以自己的副本根为 cwd 建会话
 
 ## 目录结构
 
