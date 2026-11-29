@@ -52,3 +52,5 @@
 
 ## [2026-11-29] setup | 把本库设为 OpenCode / DSH 共享 workspace：AGENTS.md 新增「双 harness 协作」——单写者、`git pull --ff-only` → commit → push、推送被拒用 rebase、禁 force、log.md 只在末尾追加；新增 `.agents/skills/vault-lint/`（`.opencode/` 被 gitignore，`.agents/skills` 是两边 skill 发现的唯一交集，OpenCode project compatibility 与 DSH project-agents 均扫描）；配套 `~/work/AGENTS.md` 增「Obsidian 共享知识库」例外，OpenCode 全局配置放行 `~/work/Obsidian/*` 并对齐 `deepseek/deepseek-flash`
 ## [2026-11-30] setup | 改为三副本模型：主库（Obsidian 客户端）+ `oc_ws/` 与 `dsh_ws/` 下各一份 git 克隆；每个 harness 只写自己那份，三份仅通过 pull --ff-only / push 同步（被拒转 rebase，禁 force）；AGENTS.md「双 harness 协作」同步改写，并移除上一版"共享 workspace + 单写者"方案
+
+## [2026-11-30] lint | 三副本模型后首次全库 lint：124 个 md / 99 篇 wiki 笔记；规范层五键 99/99、tag 违规 0；结构层死链 0（已复核表格转义管道）、MOC 遗漏 0、孤儿 0、source 路径缺失 0、raw 未引用 0；修复 1 处（grep.md 缺 H1）；待确认 1 处（MCP.md 的 status: placeholder）；历史 source 非 raw 按 98.Raw/README 豁免
