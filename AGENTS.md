@@ -9,6 +9,15 @@
 - 提交信息：英文小写短句（如 "update health moc"）
 - 不确定笔记归属时先读 `Home.md` 与对应 `MOC.md`
 
+## 双 harness 协作（OpenCode / DSH）
+
+- 本库同时被 OpenCode 与 DSH 使用，两者都以库根为会话工作目录；规则只以本文件为准
+- **同一时间只允许一个 harness 执行写操作**，另一个只读或等待
+- 写操作固定顺序：`git pull --ff-only` → 编辑 → `git commit` → `git push`
+- 推送被拒说明对方已有新提交：`git pull --rebase` 解决后再推；**永不 `git push --force`**
+- `log.md` 只在文件末尾追加一行，不重排、不改历史条目；rebase 冲突时两条都保留
+- `98.Raw/` 仍然只读；`quicknote.md` 由执行写操作的一方消化
+
 ## 目录结构
 
 - `Home.md` — 全库导航入口（根级）
