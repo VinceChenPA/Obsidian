@@ -13,7 +13,7 @@ source: 98.Raw/2026-12-04-zhihu-superpowers-工程纪律框架.md
 ---
 # obra/superpowers — 用「技能 + 门禁」把工程纪律写进代理
 
-> 来源：知乎文章《Superpowers 是如何成为 AI 编程代理所公认的工程纪律框架的？》（作者：带带科研，22 赞同，2026-12-04 抓取）。本文是**提纯版**：只留结构、决策表、门禁与风险，论证与原文表述见 [`98.Raw/2026-12-04-zhihu-superpowers-工程纪律框架.md`](../../../98.Raw/2026-12-04-zhihu-superpowers-工程纪律框架.md)（冲突以 raw 为准）。
+> 来源：知乎文章《Superpowers 是如何成为 AI 编程代理所公认的工程纪律框架的？》（作者：带带科研，22 赞同，2026-12-04 抓取）。本文是**提纯版**：只留结构、决策表、门禁与风险，论证与原文表述见 [`98.Raw/2026-12-04-zhihu-superpowers-工程纪律框架.md`](../../../98.Raw/2026-12-04-zhihu-superpowers-工程纪律框架.md)（冲突以 raw 为准）。原文两张配图已本地化为 `99.Attachments/2026-12-04-superpowers-*.jpg`（raw 原文层未改动，故其首段仍写着「插图未抓取」）。
 > 相关笔记：[[03.Engineering/Common_Area/AI/Coding Agent Harness 工程约束体系|Coding Agent Harness 工程约束体系]]、[[03.Engineering/Common_Area/AI/matt-pocock-skills|Matt Pocock Skills]]、[[03.Engineering/Common_Area/AI/AI Agent 规则文件体系|AI Agent 规则文件体系]]、[[03.Engineering/Common_Area/AI/Spec-Driven Development|Spec-Driven Development]]、[[03.Engineering/Common_Area/AI/Snippets|AI 编程环境五层概念]]、[[03.Engineering/Common_Area/AI/Loop-Engineering|Loop Engineering]]
 
 ## 一句话结论
@@ -32,7 +32,11 @@ source: 98.Raw/2026-12-04-zhihu-superpowers-工程纪律框架.md
 
 ## 二、技能库分布：一半以上在管「协作」
 
-15 个技能中 **Collaboration 8 个（53%）**，Testing 1、Debugging 2、Meta 2。这个比例本身就是论点：**瓶颈不是码写得不好，而是协作流程不规范**。
+15 个技能中 **Collaboration 8 个（53%）**，Testing 2、Debugging 2、Meta 2、Philosophy 1（原文配图口径；正文技能表只列了 14 项——Testing 仅列 `test-driven-development`、Philosophy 类未展开，合计以配图的 15 为准，缺项待核）。这个比例本身就是论点：**瓶颈不是码写得不好，而是协作流程不规范**。
+
+![[2026-12-04-superpowers-技能分布与框架象限.jpg]]
+
+> 配图左：技能库分布（Collaboration 53%）；右：agentic 框架象限图——横轴强制性（Prescriptiveness）× 纵轴方法论完整度（Methodology Completeness），气泡大小为 GitHub stars。Superpowers 位于右上角「强制性高 + 方法论完整」。
 
 | 类别 | 技能（触发时机 → 职责） |
 |---|---|
@@ -52,6 +56,10 @@ source: 98.Raw/2026-12-04-zhihu-superpowers-工程纪律框架.md
 | 5 | `test-driven-development` | RED（测试必须先失败）→ GREEN（最小实现）→ REFACTOR（每步跑测试）；先写了代码就**删掉重写** |
 | 6 | `requesting-code-review` | 任务间按计划做预审查，Critical 阻塞 |
 | 7 | `finishing-a-development-branch` | 验证测试 → 给选项（合并 / PR / 保留 / 丢弃）→ 清理工作区 |
+
+![[2026-12-04-superpowers-七阶段工作流与三层架构.jpg]]
+
+> 配图上半：七阶段流水线（Brainstorm → Git Worktrees → Write Plans → Subagent Dev → TDD → Code Review → Finish Branch）；下半：三层架构（Skills 15 个 SKILL.md / Hooks 会话启动注入 / Plugins 7 个 IDE·CLI 适配器）。
 
 > 反模式警告原文点名：「这太简单了，不需要设计」。**即使是一个单函数工具、配置变更，也必须走流程**——设计可以只有几句话，但必须被呈现并获批。
 
@@ -74,6 +82,8 @@ source: 98.Raw/2026-12-04-zhihu-superpowers-工程纪律框架.md
 | Claude-Flow | 多代理编排 | Swarm 拓扑，配置复杂 |
 
 第三方（Ry Walker）结论：**个人或 2–3 人团队首选**（几分钟装好就能获得全流程强制），**已有强开发纪律的团队可能觉得过度**。
+
+> 象限定位见第二节配图右半：横轴强制性 × 纵轴方法论完整度，Superpowers 落在右上角；Anthropic Skills 偏「目录广、强制性低」，Claude-Flow 偏「编排强、方法论弱」。
 
 ## 六、可迁移的 5 条设计思想（本笔记的落点）
 
