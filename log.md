@@ -54,3 +54,5 @@
 ## [2026-11-30] setup | 改为三副本模型：主库（Obsidian 客户端）+ `oc_ws/` 与 `dsh_ws/` 下各一份 git 克隆；每个 harness 只写自己那份，三份仅通过 pull --ff-only / push 同步（被拒转 rebase，禁 force）；AGENTS.md「双 harness 协作」同步改写，并移除上一版"共享 workspace + 单写者"方案
 
 ## [2026-11-30] lint | 三副本模型后首次全库 lint：124 个 md / 99 篇 wiki 笔记；规范层五键 99/99、tag 违规 0；结构层死链 0（已复核表格转义管道）、MOC 遗漏 0、孤儿 0、source 路径缺失 0、raw 未引用 0；修复 1 处（grep.md 缺 H1）；待确认 1 处（MCP.md 的 status: placeholder）；历史 source 非 raw 按 98.Raw/README 豁免
+
+## [2026-12-04] ingest | 知乎文章《Superpowers 是如何成为 AI 编程代理所公认的工程纪律框架的？》（作者：带带科研，22 赞同）：提纯为「技能 + 门禁」框架拆解——三层架构（Skills/Hooks/Plugins 依赖倒置，同一套技能适配 8 平台）、15 技能分布（Collaboration 占 53% 是关键论点）、七阶段门禁流水线（设计获批→worktree→2-5 分钟微任务→子代理两级审查→TDD 铁律→审查→收尾）、反合理化三件套（Red Flags/铁律措辞/Cialdini 说服原则）、与 Spec Kit·BMAD·Anthropic Skills·Claude-Flow 的定位对比、五项可迁移设计思想、四项局限（子代理上下文丢失 issue #237、简单任务 overhead、36% 技能提示注入、平台差异）；原文落 `98.Raw/2026-12-04-zhihu-superpowers-工程纪律框架.md`；新建 [[03.Engineering/Common_Area/AI/obra-superpowers-工程纪律框架]]，在 [[03.Engineering/Common_Area/AI/Coding Agent Harness 工程约束体系]] 补「对照与张力」链接（两者投入优先级相反），03.Engineering/MOC 与 AI/MOC 同步；原文数字（203k stars / v5.1.0 / 各竞品 stars）标注「待核实」

@@ -190,3 +190,4 @@ source: 98.Raw/2026-11-25-zhihu-coding-harness.md
 - [[03.Engineering/Common_Area/AI/Loop-Engineering|Loop Engineering]] — 自动化外环的工程化视角（本页主张先做内环确定性）
 - [[03.Engineering/Common_Area/AI/Snippets|AI 编程环境五层概念]] — Rules/Memories/MCP/Skill/Workflow 的定位
 - [[03.Engineering/Common_Area/AI/DeepSeek Harness 最佳实践|DeepSeek Harness 最佳实践]] — 工具侧实践
+- [[03.Engineering/Common_Area/AI/obra-superpowers-工程纪律框架|obra/superpowers 工程纪律框架]] — **对照与张力**：Superpowers 把重心放在本页优先级最低的「自然语言规则」层（Markdown 技能 + hooks 注入 + 反合理化表格），适合无代码库可治理、需跨 8 个工具复用的个人场景；两者的交集是「门禁思想」——让跳步在流程上不成立，而非靠提示词劝服
