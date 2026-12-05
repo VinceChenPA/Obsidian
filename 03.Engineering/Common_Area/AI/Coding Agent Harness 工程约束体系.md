@@ -6,7 +6,7 @@ tags:
   - 工程治理
   - Harness
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-06
 status: done
 source: 98.Raw/2026-11-25-zhihu-coding-harness.md
 ---
@@ -110,6 +110,8 @@ source: 98.Raw/2026-11-25-zhihu-coding-harness.md
 - **自动化程度越高，产生的垃圾越多，账单越贵。**
 - 先把确定性约束做好，是所有自动化的前提。
 
+> 对照组：[[03.Engineering/Common_Area/AI/Harness-Engineering-自主迭代|Harness Engineering：让 Agent 自主迭代优化业务 Agent]] 已跑通 17 小时全自主评测闭环，但其 16 轮里仅 1 轮可用的主因恰是**评测集标准与评测环境**这类确定性前提缺失——与本页主张互补而非冲突。
+
 ## 六、代码库治理清单
 
 ### 6.1 目录结构：直白命名 + 强硬依赖阻断
@@ -190,3 +192,4 @@ source: 98.Raw/2026-11-25-zhihu-coding-harness.md
 - [[03.Engineering/Common_Area/AI/Loop-Engineering|Loop Engineering]] — 自动化外环的工程化视角（本页主张先做内环确定性）
 - [[03.Engineering/Common_Area/AI/Snippets|AI 编程环境五层概念]] — Rules/Memories/MCP/Skill/Workflow 的定位
 - [[03.Engineering/Common_Area/AI/DeepSeek Harness 最佳实践|DeepSeek Harness 最佳实践]] — 工具侧实践
+- [[03.Engineering/Common_Area/AI/Harness-Engineering-自主迭代|Harness Engineering：让 Agent 自主迭代优化业务 Agent]] — 效果优化场景的自主评测闭环（reward hacking / 擂台晋升）

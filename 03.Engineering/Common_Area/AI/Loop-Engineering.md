@@ -1,6 +1,6 @@
 ---
 created: 2026-09-07
-updated: 2026-10-09
+updated: 2026-12-06
 tags:
   - type/note
   - engineering/ai
@@ -36,6 +36,8 @@ Loop Engineering 是 2026 年 6 月在 AI 编程社区爆火的新概念，由 G
 | Context Engineering | 组织并提供完整背景信息 | 给 AI 什么信息 | 信息组织者 |
 | Harness Engineering | 连接模型、工具、数据形成工作流 | 如何调用能力 | 系统设计者 |
 | Loop Engineering | 构建目标驱动的自主闭环系统 | 如何持续完成目标 | 规则制定者 |
+
+> **口径注记（2026-12-06）**：本表把 Harness Engineering 收窄为「连接层」，是 runoob 二手整理的划法。本库 [[03.Engineering/Common_Area/AI/Coding Agent Harness 工程约束体系|Coding Agent Harness 工程约束体系]]、[[03.Engineering/Common_Area/AI/Harness-Engineering-自主迭代|Harness Engineering：让 Agent 自主迭代优化业务 Agent]] 与 Anthropic 工程博客（"每个 harness 组件都是一条模型做不好的假设"）采用**广义**定义——harness = 模型能力之外的整套脚手架与研发闭环，**自主迭代循环亦在其内**。两种口径不在同一坐标轴，引用时须注明；按「矛盾保留」原则不改原表，只在此标注差异。
 
 背景：AI 编程工具三代演进——第一代自动补全（Copilot 早期）→ 第二代对话式（ChatGPT）→ 第三代 Agent 自主循环（Claude Code / Codex / opencode）。第三代意味着工程师核心竞争力从"会写提示词"变为"会设计 Loop"。
 
@@ -95,6 +97,19 @@ Loop 的力量不在任何单独步骤，而在于**闭环**：测试失败不�
 | 上下文漂移 | 基于过期假设工作 | 未刷新上下文 | 重要观察后重新收集上下文 |
 | 不安全自主 | 无授权破坏性操作 | 权限过宽、无停止条件 | 最小权限、高风险人工审批、明确停止规则 |
 
+### 评测驱动的闭环：reward hacking 与擂台晋升（2026-12-06 补）
+
+「过拟合测试」在**评测集驱动**的 Loop 里有更具体的形态与对策，详见 [[03.Engineering/Common_Area/AI/Harness-Engineering-自主迭代|Harness Engineering：让 Agent 自主迭代优化业务 Agent]]：
+
+| 机制 | 做法 |
+|---|---|
+| reward hacking 识别 | 模型把单个 case 的扣分理由写成**定向硬规则**（如「不得虚构降低 xx%」）、硬编码 edge case、堆 few-shot——不是学会，是作弊 |
+| 训练 / 验证集分离 | 训练集可见问题+回答+打分理由+得分；**验证集只给总分** |
+| champion-challenger | 每轮都从「未过拟合的历史最高分」出发改，**各维度全面超过**才晋升，防策略退化与一条路走到黑 |
+| 采信阈值 | 样本少时微小变化不算有效信号；过滤量 >35% 视为异常 |
+
+> 与 [[03.Engineering/Common_Area/AI/Coding Agent Harness 工程约束体系|Coding Agent Harness 工程约束体系]] 的「克制全自动外环」互补：该文 16 轮仅 1 轮可用的根因正是评测集标准与评测环境不稳定这类**确定性前提**缺失。
+
 ### 三大风险
 
 1. **验证仍是人的责任**：无人值守的 Loop 也是无人值守制造错误的 Loop；"通过了验证"是声明不是证明。
@@ -121,6 +136,7 @@ Loop 的力量不在任何单独步骤，而在于**闭环**：测试失败不�
 ## 相关笔记
 
 - [[03.Engineering/Common_Area/AI/Loop-Engineering-Opencode-Research|Loop Engineering with opencode — 一手来源研究报告]]
+- [[03.Engineering/Common_Area/AI/Harness-Engineering-自主迭代|Harness Engineering：让 Agent 自主迭代优化业务 Agent]] — 评测闭环驱动自主迭代的实测案例（17h / 16 轮 / 擂台机制）
 - [[03.Engineering/Common_Area/AI/Spec-Driven Development|Spec-Driven Development (SDD)]]
 - [[03.Engineering/Common_Area/AI/AI Agent 规则文件体系|AI Agent 规则文件体系]]
 - [[03.Engineering/Common_Area/AI/DeepSeek Harness 最佳实践|DeepSeek Harness 最佳实践]]

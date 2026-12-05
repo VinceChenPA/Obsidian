@@ -54,3 +54,5 @@
 ## [2026-11-30] setup | 改为三副本模型：主库（Obsidian 客户端）+ `oc_ws/` 与 `dsh_ws/` 下各一份 git 克隆；每个 harness 只写自己那份，三份仅通过 pull --ff-only / push 同步（被拒转 rebase，禁 force）；AGENTS.md「双 harness 协作」同步改写，并移除上一版"共享 workspace + 单写者"方案
 
 ## [2026-11-30] lint | 三副本模型后首次全库 lint：124 个 md / 99 篇 wiki 笔记；规范层五键 99/99、tag 违规 0；结构层死链 0（已复核表格转义管道）、MOC 遗漏 0、孤儿 0、source 路径缺失 0、raw 未引用 0；修复 1 处（grep.md 缺 H1）；待确认 1 处（MCP.md 的 status: placeholder）；历史 source 非 raw 按 98.Raw/README 豁免
+
+## [2026-12-06] query | 归档知乎回答《Harness Engineering 的本质是什么？》（汉松）：提纯为 [[03.Engineering/Common_Area/AI/Harness-Engineering-自主迭代|Harness Engineering：让 Agent 自主迭代优化业务 Agent]]——人机分工五步（人定义问题+验收、Agent 执行 80%）、落地三关（研发工具必须可被 Agent 调用／长程四约束+父子 agent／reward hacking 与 champion-challenger 擂台）、实测 17h·16 轮·1 轮上线与 round4 +0.0192 晋升、易错点（评测集标准／评测环境稳定性／无银弹／短期被高估长期被低估）；原文落 `98.Raw/2026-12-06-zhihu-harness-engineering.md`；Loop-Engineering 四层次表加「Harness 广义/窄义口径注记」并补「评测驱动的闭环」小节，Coding Agent Harness 页加对照组互链，AI/MOC 同步
