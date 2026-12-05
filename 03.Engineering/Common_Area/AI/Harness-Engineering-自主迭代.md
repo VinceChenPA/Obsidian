@@ -123,6 +123,7 @@ challenger 判定清单（含阈值）：
 - [[03.Engineering/Common_Area/AI/Loop-Engineering|Loop Engineering]]：本页把它当作 harness 闭环的「下一步」（小循环 → 大循环）；Loop 页把它当独立的「自主闭环」层。参见上方口径澄清。
 - [[03.Engineering/Common_Area/AI/Frontier-Engineering|Frontier Engineering]] 原则 02（最大化 agent 时间）、09（全生命周期用 agent）、10（持续调优配置）与本页同构。
 - [[03.Engineering/Common_Area/AI/DeepSeek Harness 最佳实践|DSH 最佳实践]]：「能交给子代理的就不占主线」与本页父子 agent 规范一致。
+- [[03.Engineering/Common_Area/AI/Harness-Engineering-五层架构与强制力|Harness Engineering：五层架构与强制力]]：同一范式的**架构侧**——五层 harness（记忆/工具/权限/钩子/可观测）与 Advice vs Enforcement 的强制力分级；本页的评测闭环可视为其「行为 Harness」的具体化。
 
 ## 相关笔记
 
@@ -130,3 +131,4 @@ challenger 判定清单（含阈值）：
 - [[03.Engineering/Common_Area/AI/Coding Agent Harness 工程约束体系|Coding Agent Harness 工程约束体系]]
 - [[03.Engineering/Common_Area/AI/Frontier-Engineering|Frontier Engineering（Kiro 10 原则）]]
 - [[03.Engineering/Common_Area/AI/DeepSeek Harness 最佳实践|DeepSeek Harness 最佳实践]]
+- [[03.Engineering/Common_Area/AI/Harness-Engineering-五层架构与强制力|Harness Engineering：五层架构与强制力]]

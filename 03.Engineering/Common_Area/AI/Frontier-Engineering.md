@@ -6,7 +6,7 @@ tags:
   - Kiro
   - AI-Agent
 created: 2026-09-17
-updated: 2026-09-25
+updated: 2026-12-06
 status: done
 source: https://kiro.dev/topics/frontier-engineering/
 ---
@@ -51,6 +51,8 @@ source: https://kiro.dev/topics/frontier-engineering/
 - Agent 工作 30 分钟以上时，你去做别的事。Agent 中途出错没关系，让它继续循环、自我纠错、收敛到正确答案。
 - **并行运行多个 Agent**，异步审查产出。生产力的瓶颈不再是打字速度，而是你能让多少个 Agent 同时有意义地忙碌。
 - 进阶：让 Agent 运行数小时乃至过夜、让 Agent 启动其他 Agent、第二天早上看结果。目标是逐步把自己移出环，直到你的参与仅限于**设定方向 + 验证结果**。
+
+> **粒度辨析（2026-12-06）**：[[03.Engineering/Common_Area/AI/Harness-Engineering-五层架构与强制力|Harness Engineering：五层架构与强制力]] 引 OpenAI 实践主张把任务切到 **5–15 分钟**（每步带可测试检查点），与本条「更长任务、30 分钟以上」表面矛盾。分界在**验证成本**：检查点可测、反馈闭环够快时给长任务；验证昂贵或 Agent 不可靠时切细。两者共同前提仍是「任务内置清晰验证步骤」。
 
 ### 03. 为 Agent 构建代码库（Build your codebase for agents）
 

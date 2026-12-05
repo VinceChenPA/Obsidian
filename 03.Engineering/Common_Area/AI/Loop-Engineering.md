@@ -37,7 +37,7 @@ Loop Engineering 是 2026 年 6 月在 AI 编程社区爆火的新概念，由 G
 | Harness Engineering | 连接模型、工具、数据形成工作流 | 如何调用能力 | 系统设计者 |
 | Loop Engineering | 构建目标驱动的自主闭环系统 | 如何持续完成目标 | 规则制定者 |
 
-> **口径注记（2026-12-06）**：本表把 Harness Engineering 收窄为「连接层」，是 runoob 二手整理的划法。本库 [[03.Engineering/Common_Area/AI/Coding Agent Harness 工程约束体系|Coding Agent Harness 工程约束体系]]、[[03.Engineering/Common_Area/AI/Harness-Engineering-自主迭代|Harness Engineering：让 Agent 自主迭代优化业务 Agent]] 与 Anthropic 工程博客（"每个 harness 组件都是一条模型做不好的假设"）采用**广义**定义——harness = 模型能力之外的整套脚手架与研发闭环，**自主迭代循环亦在其内**。两种口径不在同一坐标轴，引用时须注明；按「矛盾保留」原则不改原表，只在此标注差异。
+> **口径注记（2026-12-06）**：本表把 Harness Engineering 收窄为「连接层」，是 runoob 二手整理的划法，与一手来源冲突。据知乎专栏《驾驭工程》（徐晓鹏，归档见 [[03.Engineering/Common_Area/AI/Harness-Engineering-五层架构与强制力|Harness Engineering：五层架构与强制力]]）转引：Mitchell Hashimoto 2026 年初提出「Agent 犯错后构建让它不再犯的解决方案」原则，社区命名为 Harness Engineering；OpenAI（Ryan Lopopolo，2026-02-11）、Martin Fowler（2026-04-02）、Addy Osmani（2026-04-19）均把它定位为**整体系统可靠性层**——`Agent = Model + Harness`，含系统提示、工具、权限、上下文、反馈回路、持久化、编排（五层：记忆/工具/权限/钩子/可观测），**自主迭代闭环也在其内**。本库 [[03.Engineering/Common_Area/AI/Coding Agent Harness 工程约束体系|Coding Agent Harness 工程约束体系]] 与 [[03.Engineering/Common_Area/AI/Harness-Engineering-自主迭代|Harness Engineering：让 Agent 自主迭代优化业务 Agent]] 同样采用广义定义。**时间线**：harness（2026 上半年）早于本页记录的 Loop Engineering（2026-06，同为 Addy Osmani），因此四层次表的**先后顺序没错，错的是把 Harness 窄化为连接层**；两种口径不在同一坐标轴，引用时须注明。按「矛盾保留」原则不改原表，只在此标注差异。
 
 背景：AI 编程工具三代演进——第一代自动补全（Copilot 早期）→ 第二代对话式（ChatGPT）→ 第三代 Agent 自主循环（Claude Code / Codex / opencode）。第三代意味着工程师核心竞争力从"会写提示词"变为"会设计 Loop"。
 
@@ -137,6 +137,7 @@ Loop 的力量不在任何单独步骤，而在于**闭环**：测试失败不�
 
 - [[03.Engineering/Common_Area/AI/Loop-Engineering-Opencode-Research|Loop Engineering with opencode — 一手来源研究报告]]
 - [[03.Engineering/Common_Area/AI/Harness-Engineering-自主迭代|Harness Engineering：让 Agent 自主迭代优化业务 Agent]] — 评测闭环驱动自主迭代的实测案例（17h / 16 轮 / 擂台机制）
+- [[03.Engineering/Common_Area/AI/Harness-Engineering-五层架构与强制力|Harness Engineering：五层架构与强制力]] — 广义 harness 的五层架构与强制力分级（本页口径注记的一手来源）
 - [[03.Engineering/Common_Area/AI/Spec-Driven Development|Spec-Driven Development (SDD)]]
 - [[03.Engineering/Common_Area/AI/AI Agent 规则文件体系|AI Agent 规则文件体系]]
 - [[03.Engineering/Common_Area/AI/DeepSeek Harness 最佳实践|DeepSeek Harness 最佳实践]]

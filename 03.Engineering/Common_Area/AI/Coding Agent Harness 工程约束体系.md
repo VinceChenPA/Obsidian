@@ -169,6 +169,17 @@ source: 98.Raw/2026-11-25-zhihu-coding-harness.md
 - 可解释为：**架构足够好时，harness 的边际收益很低**——与本页「优先级 1：架构从物理上消除犯错选项」并不冲突，只是把权重全压在 1、2 层。
 - 待验证：该说法缺少回滚率、故障率等对照指标，不宜直接作为「不需要治理」的依据。
 
+### 与《Harness Engineering：五层架构与强制力》的两处对立（2026-12-06 补，保留矛盾）
+
+来源：[[03.Engineering/Common_Area/AI/Harness-Engineering-五层架构与强制力|Harness Engineering：五层架构与强制力]]（该文转引 Mitchell Hashimoto / OpenAI / Martin Fowler / Addy Osmani）。
+
+| 议题 | 本页（潘锦，2026-11-25） | 对照文（2026-12-06 归档） | 适用条件 |
+|---|---|---|---|
+| AGENTS.md 怎么用 | 严禁直接改，先问「能改 API？能写 Lint？」；第 4 层应改得最少 | Mitchell：每行可追溯一个失败案例；Addy：棘轮「只加不减」 | 棘轮的「加」应加在**能强制的层**（hooks / Lint / CI / 权限）；AGENTS.md 只沉淀无法编码的偏好，否则建议层无限膨胀 |
+| 人工 Code Review | 几百 PR/天时逐行 review 不可行，团队**基本不再人工 review** | 行为 Harness 最难，「AI 验证 AI」信任链有根本缺陷，**仍需大量人工测试与监督** | 高频代码交付看吞吐与回滚率；行为/效果正确性要求高的场景必须人验收（汉松文亦主张「人验收 + 人工复核后放行」） |
+
+> 一致点不该被对立掩盖：两边都要求「约束下沉到机器可执行」——本页叫纠偏三问，对照文叫 Advice vs Enforcement（AGENTS.md 是建议，只有 PreToolUse 退出码 2 与 settings.json deny 是强制）。
+
 ## 九、易错点
 
 1. **把 AGENTS.md 当万能补丁**：每踩一坑就写一条规则 → 规则膨胀、互相冲突、且不具强制性（用建议冒充法律）；换工具还得整份重调。先走三问。
@@ -193,3 +204,4 @@ source: 98.Raw/2026-11-25-zhihu-coding-harness.md
 - [[03.Engineering/Common_Area/AI/Snippets|AI 编程环境五层概念]] — Rules/Memories/MCP/Skill/Workflow 的定位
 - [[03.Engineering/Common_Area/AI/DeepSeek Harness 最佳实践|DeepSeek Harness 最佳实践]] — 工具侧实践
 - [[03.Engineering/Common_Area/AI/Harness-Engineering-自主迭代|Harness Engineering：让 Agent 自主迭代优化业务 Agent]] — 效果优化场景的自主评测闭环（reward hacking / 擂台晋升）
+- [[03.Engineering/Common_Area/AI/Harness-Engineering-五层架构与强制力|Harness Engineering：五层架构与强制力]] — 定义、五层架构、Advice vs Enforcement；第八节记有与本页的两处对立
