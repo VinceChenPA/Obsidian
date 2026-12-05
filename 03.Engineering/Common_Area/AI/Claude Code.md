@@ -7,7 +7,7 @@ tags:
   - harness
   - 规则文件
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-12-06
 status: done
 source:
   - https://code.claude.com/docs/en/memory
@@ -16,6 +16,8 @@ source:
   - https://code.claude.com/docs/en/commands
   - https://code.claude.com/docs/en/goal
   - https://code.claude.com/docs/en/scheduled-tasks
+  - https://www.cnet.com/tech/anthropic-accidentally-exposes-source-code-for-claude-code/
+  - https://kolsetu.com/blog/claude-code-source-map-leak-what-exactly-happened
   - "[[03.Engineering/Common_Area/AI/OpenCode-v2-架构深读]]"
   - "[[03.Engineering/Common_Area/AI/Loop-Engineering-Opencode-Research]]"
   - "[[03.Engineering/Common_Area/AI/Loop-Engineering]]"
@@ -41,6 +43,13 @@ Claude Code 是 Anthropic 官方的**终端编码 agent（CLI harness）**。本
 - 它是 AI 编程工具"第三代（Agent 自主循环）"三件套之一，与 Codex、opencode 并列——第一代是自动补全（Copilot 早期），第二代是对话式（ChatGPT）（[[03.Engineering/Common_Area/AI/Loop-Engineering|Loop Engineering]]）。
 - 它是本库多篇笔记的**默认对照组**：opencode 的缺口矩阵以它做基准（[[03.Engineering/Common_Area/AI/Loop-Engineering-Opencode-Research|Loop Engineering with opencode]] §6），OpenCode v2 架构深读以它做"假设形状"的对照（§「对照 Claude Code：两种'假设'的形状」）。
 - 它同时是一个**产品/生态节点**：Matt Pocock 的 skills 以它的官方插件为主要分发方式（`claude plugins install mattpocock-skills`，托管只读、自动更新），本机 `~/.claude/skills/` 与 `~/.agents/skills/` 因此保持同步（[[03.Engineering/Common_Area/AI/matt-pocock-skills|Matt Pocock Skills]]、[[03.Engineering/Common_Area/AI/matt-pocock-skills-installation-notes|安装记录]]）。
+
+## 代码构成：约 1.6% 是 AI 决策逻辑（2026-03 源图泄露事件，社区估算）
+
+- **事件已证实**：2026-03-31，Anthropic 在 npm 发布 `@anthropic-ai/claude-code@2.1.88` 时误带 `cli.js.map`，暴露 50 多万行代码、近 2,000 个文件；安全研究员 Chaofan Shou 把存档链接发到 X，浏览 2,700 万+；Anthropic 确认属人为错误、无客户数据或凭证泄露（[CNET](https://www.cnet.com/tech/anthropic-accidentally-exposes-source-code-for-claude-code/)）。
+- **独立核验**：source map 含 4,756 个 entry，排除 `node_modules` 后仍有 **1,906 个 Anthropic 文件、约 515,000 行**（1,888 个 `.ts`/`.tsx`）（[kolsetu](https://kolsetu.com/blog/claude-code-source-map-leak-what-exactly-happened)）。
+- **比例是社区估算，非官方数字**：约 **8,000 行**（≈1.6%）是调用模型、解析响应、决定下一步的 AI 决策逻辑；其余约 **504,000 行**（≈98.4%）是权限门控、上下文压缩、会话持久化、MCP 集成等确定性基础设施。该比例被 Addy Osmani 标为 Fareed Khan 的 **estimated** breakdown，有课程材料明确称其为 community estimate，引用时不可当作 Anthropic 口径。
+- **对本页定位的意义**：它量化了「Claude Code 是 CLI harness」这句话——让 Claude Code 成为生产级工具的，是包裹模型循环的基础设施，而非循环本身（对照 [[03.Engineering/Common_Area/AI/Loop-Engineering-Opencode-Research|Loop 研究]] §1 与 [[03.Engineering/Common_Area/AI/Harness-Engineering-五层架构与强制力|Harness Engineering：五层架构与强制力]]）。
 
 ## 规则文件发现：`CLAUDE.md`
 
@@ -158,6 +167,7 @@ Claude Code 是 Anthropic 官方的**终端编码 agent（CLI harness）**。本
 - [[03.Engineering/Common_Area/AI/Spec-Driven Development|Spec-Driven Development]] — `/opsx:propose` 冒号语法归属
 - [[03.Engineering/Common_Area/AI/Frontier-Engineering|Frontier Engineering]] — steering 文件 / skills / MCP 的"为 Agent 构建"视角
 - [[03.Engineering/Common_Area/AI/DeepSeek Harness 最佳实践|DeepSeek Harness 最佳实践]] — DSH 的全局技能目录与原语对照
+- [[03.Engineering/Common_Area/AI/Harness-Engineering-五层架构与强制力|Harness Engineering：五层架构与强制力]] — 代码构成比例的另一份量化证据（1.6% vs 98.4%，社区估算）
 - [[03.Engineering/Common_Area/AI/copilot vs opencode|copilot vs opencode]] — 生态定位坐标
 - [[03.Engineering/Common_Area/AI/AI时代的程序员|AI 时代的程序员]] — 工具演进下"人负责什么"的早期论点
 - [[03.Engineering/Common_Area/Linux/opencode-v2-migration|opencode V1→V2 迁移记录]] — `CLAUDE.md` 回退移除的原始出处

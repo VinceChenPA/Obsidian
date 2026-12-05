@@ -19,7 +19,7 @@ source: 98.Raw/2026-12-06-zhihu-harness-engineering-overview.md
 
 Harness Engineering **不优化模型，优化模型运行的环境**。公式：`Agent = Model + Harness`——「如果你不是模型本身，你就是 Harness 的一部分」。核心不是「写规则」，而是**把人类对「正确」的判断，编码成 Agent 无法绕过的约束系统**。
 
-> **来源核实（2026-12-06）**：Addy Osmani（2026-04-19）与 Birgitta Böckeler（2026-04-02）两篇已抓取全文核实；OpenAI 原站直连返回 404，仅据第三方摘要交叉印证。核实发现该文三处归属/表述需修正（术语命名者、棘轮、Fowler 作者）、两处未经一手证实（五层架构、98.4%），正文已按核实结果修正，差异清单见 [`98.Raw/2026-12-06-harness-engineering-primary-sources.meta.md`](../../../98.Raw/2026-12-06-harness-engineering-primary-sources.meta.md)。
+> **来源核实（2026-12-06）**：Addy Osmani（2026-04-19）与 Birgitta Böckeler（2026-04-02）两篇已抓取全文核实；OpenAI 原站直连返回 404，仅据第三方摘要交叉印证。核实发现三处归属/表述需修正（术语命名者、棘轮、Böckeler 作者）、一处分类系该文整合（五层架构）；另 98.4% 的**泄露事件已证实、比例属社区估算**（详见 [[03.Engineering/Common_Area/AI/Claude Code|Claude Code]]）。正文已按核实结果修正，差异清单见 [`98.Raw/2026-12-06-harness-engineering-primary-sources.meta.md`](../../../98.Raw/2026-12-06-harness-engineering-primary-sources.meta.md)。
 
 ## 一、定义与演进位置
 
