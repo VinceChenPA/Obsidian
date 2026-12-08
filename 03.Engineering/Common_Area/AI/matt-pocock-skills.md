@@ -2,7 +2,7 @@
 tags:
   - type/note
 created: 2026-05-10
-updated: 2026-09-06
+updated: 2026-12-08
 status: done
 source:
 ---
@@ -13,6 +13,9 @@ source:
 **分发方式**: Claude Code 官方插件（`claude plugins install mattpocock-skills`，托管只读、自动更新）或 skills.sh 复制可编辑文件（`npx skills@latest add mattpocock/skills`，支持 Codex 等，含 `agents/openai.yaml` Codex 元数据）。
 **核心理念**: 小而精、可组合、基于软件工程经典原理（DDD、TDD、Pragmatic Programmer）。
 **技能分类轴**: **User-invoked**（只能人敲，负责编排）/ **Model-invoked**（模型可自动调用，承载可复用纪律）；按目录分桶 `engineering/`、`productivity/`（随插件发布）+ `misc/`、`in-progress/`（beta 不发布）、`deprecated/`（空）。
+
+> [!warning] 版本注记（2026-12-08 补）
+> 本文按 **v1.2.3（2026-09-06）** 整理，之后上游又有变化（已对本机镜像 `49dd158` 核对）：`engineering/` 新增 **`retro`（开发复盘）**、**`implement-spec`（一次实施整份规格，落集成分支）**、**`pr`（写 PR 正文）**；`domain-modeling` 的 `CONTEXT.md` 已更名 **`GLOSSARY.md`**（本文下方「CONTEXT.md 是体系基石」的表述保留但文件名已过时）。路由与差异对照见 [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-工作流速查|Matt Pocock Skills 工作流速查]]。
 
 ---
 

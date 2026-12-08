@@ -4,7 +4,7 @@ tags:
   - AI编码
   - Matt-Pocock
 created: 2026-09-03
-updated: 2026-09-06
+updated: 2026-12-08
 status: done
 source: https://www.aihero.dev/posts
 ---
@@ -126,6 +126,8 @@ npx skills add mattpocock/skills --skill=grill-me -y -g   # 单个
 - 删除 6 个技能:ubiquitous-language → domain-modeling、design-an-interface → codebase-design(design-it-twice 内嵌)、qa → triage+to-tickets、request-refactor-plan → to-spec+improve-codebase-architecture、edit-article 与 obsidian-vault(personal 桶随删)。
 - `improve-codebase-architecture` 探索步加 YAGNI 过滤(按近期 commit 偏向活跃路径)。
 - v1.2.3(2026-09-06):`diagnosing-bugs` 加 secret 脱敏(Redact section);code-review/codebase-design/improve-codebase-architecture 去掉子代理分派的 Claude 专属名词(Codex 可跟);wizard 去掉时间估算。
+
+**v1.2.3 之后(2026-12-08 据本机镜像 `49dd158` 补)**：`engineering/` 新增 `retro`(会话复盘→环境改进,默认把规则做成检查)、`implement-spec`(整份 spec 落单一集成分支)与 `pr`(PR 正文三要求);`CONTEXT.md` 更名为 `GLOSSARY.md`。路由层梳理见 [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-工作流速查|Matt Pocock Skills 工作流速查]]。
 
 ## 六、本地已安装情况(本机 opencode 侧,2026-09-06 核对 v1.2.3)
 
