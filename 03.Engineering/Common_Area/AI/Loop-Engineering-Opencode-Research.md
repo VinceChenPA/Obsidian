@@ -618,3 +618,4 @@ opencode run "Run the loop-triage skill. Read STATE.md first. Do not edit source
 - [[03.Engineering/Common_Area/AI/Loop-Engineering|Loop Engineering（循环工程）— 概念速览]]
 - [[03.Engineering/Common_Area/AI/Spec-Driven Development|Spec-Driven Development (SDD)]]
 - [[03.Engineering/Common_Area/AI/MCP|MCP 协议]]
+- [[03.Engineering/Common_Area/AI/Git Worktree 概念模型|Git Worktree 概念模型（Worktrees 件的内部机制与应用决策）]]

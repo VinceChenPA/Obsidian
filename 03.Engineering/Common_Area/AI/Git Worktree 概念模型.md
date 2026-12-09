@@ -1,0 +1,108 @@
+---
+created: 2026-12-09
+updated: 2026-12-09
+tags:
+  - type/note
+  - engineering/git
+  - ai-agent
+  - loop-engineering
+status: done
+source: 98.Raw/2026-12-09-git-worktree-概念与应用.md
+---
+
+# Git Worktree 概念模型
+
+> 一句话：**同一仓库的第二（第 N）个检出视图——共享一份历史与对象库，独占一份工作区状态（分支 / 索引 / 未提交改动）。**
+
+git 2.5（2015）起内建，前身是 `contrib/worktree/git-new-workdir`。它把「仓库状态」与「工作区状态」解耦：前者一份，后者可多份。
+
+## 共享与独立的边界（决定一切行为）
+
+| 归属 | 内容 | 推论 |
+|---|---|---|
+| **共享**（common dir） | `objects/`、`refs/`、`config`、`hooks/`、`FETCH_HEAD` | `fetch`/`push`/`gc`/改 config 在所有 worktree 立即生效；`core.*` 无法按 worktree 分 |
+| **独立**（每 worktree） | `HEAD`、`index`、`ORIG_HEAD`、`logs/HEAD`（reflog） | 未提交改动互不可见；同一分支不能两处检出 |
+
+主 worktree 的 `.git` 是目录；附属 worktree 的 `.git` 是 4 KB 指针文件（`gitdir: <repo>/.git/worktrees/<name>`）。附属 worktree 的元数据放在 `<repo>/.git/worktrees/<name>/` 下，含 `HEAD`、`index`、`gitdir`、`commondir`。
+
+实测（git 2.47.3）：
+
+| | 主 worktree | 附属 worktree |
+|---|---|---|
+| `git rev-parse --git-dir` | `.git` | `…/.git/worktrees/<name>` |
+| `git rev-parse --git-common-dir` | `.git` | `…/.git` |
+| `--show-toplevel` | 仓库根 | worktree 自己的目录 |
+
+## 三组概念：branch / worktree / clone
+
+| | 隔离什么 | 共享什么 | 跨机器 |
+|---|---|---|---|
+| **branch** | 提交指针 | 工作区、索引 | ✅ |
+| **worktree** | 工作区、索引、HEAD | 对象库、refs、config | ❌ 同机同仓库 |
+| **clone** | 全部 | 仅通过远端 | ✅ |
+
+- `branch` 是逻辑概念，`worktree` 是物理概念 → worktree 会**占用分支**。
+- worktree 之间是**文件系统隔离，不是安全隔离**：两边进程仍能互读写对方目录。
+
+## 三条不变量（违反即报错或丢数据）
+
+1. **同一分支只能被一个 worktree 检出**。第二次检出报 `already used by worktree at …`；`--force` 可强占，代价是两边索引互相覆盖。
+2. **清理是仓库级动作**。`prune` 回收全部失效登记；`remove -f` 无差别丢改动。
+3. **删除必须用 `git worktree remove`**。直接 `rm -rf` 会留幽灵登记（`git status` 报错、`list` 出现失效条目），补救要 `git worktree prune`。
+
+## 应用决策：什么时候用
+
+| 场景 | 结论 | 替代方案 |
+|---|---|---|
+| 多个 agent 并行**写**同一仓库 | ✅ 各一 worktree | 无（这是唯一物理隔离手段） |
+| 只读任务（检索、问答） | ❌ 无收益 | 直接跑 |
+| 大重构验证后再合并 | ✅ 主库全程干净 | 分支 + stash（易丢改动） |
+| 跨机器 / 跨 OS / 跨 harness 长期副本 | ❌ | clone（如 Obsidian 三副本模型） |
+| 多副本同时改同一分支 | ❌ | clone（worktree 会撞分支） |
+| 需要独立 `core.*` / hooks 配置 | ❌ | clone |
+
+**在 dsh_ws 的判定**：`Obsidian/` 三副本要跨 Windows/Linux、跨客户端，必须 clone；worktree 只适合「同机并行改、验证后合并」的临时任务。注意 `AGENTS.md` 规定「只写当前会话所在的那一份」，用 worktree 等于造第四份 → **先改库规则再用**。
+
+## 配方（可直接抄）
+
+```bash
+cd /home/vince/work/dsh_ws/Obsidian
+git pull --ff-only
+git worktree add ../wt-refactor -b chore/link-pass     # 新分支 + 检出
+#   → agent 只在 ../wt-refactor 里工作
+git -C ../wt-refactor commit -am "..." && git -C ../wt-refactor push
+git merge chore/link-pass
+git worktree remove ../wt-refactor
+git branch -d chore/link-pass
+```
+
+其他常用形态：
+
+```bash
+git worktree add ../wt-fix bugfix/login      # 检出已存在分支
+git worktree add --detach ../wt-look d09aeab # 临时看提交，不占分支
+git worktree list                            # 全部 worktree
+git worktree prune                           # 清理失效登记
+git worktree lock ../wt-long                 # 防误删（可移动介质）
+```
+
+## 环境坑（本机实测，2026-12-09）
+
+| 坑 | 现象 | 规避 |
+|---|---|---|
+| `/tmp` 是一次性沙箱 | worktree 建在 `/tmp` 下，下条命令目录消失，但 `.git/worktrees/` 登记残留 | 放 `~/work/` 或工作区内；残留用 `prune` |
+| 写入边界 | 落点须在当前 workspace 可写范围；`add` 还要写 `.git/worktrees/` | 仓库元数据只读时 `add` 直接失败 |
+| 无原生支持 | `dsh worktree` 被当 profile 名；opencode 无 `--worktree`（那是 Claude Code 的 `--worktree` / `isolation: worktree`） | 手敲 git 命令 |
+| 同分支互斥 | 三副本若都用 worktree 指向同一分支会互撞 | 副本场景用 clone |
+
+## 与 Loop Engineering 的关系
+
+Addy Osmani 五件套中的 **Worktrees** 指的就是本命令：让并行 agent 的检出物理隔离（"One agent's edits literally can not touch the other one's checkout"）。maker/checker 分工时，checker 在独立 worktree 里读代码，maker 的未提交改动不会污染判断。详见 [[03.Engineering/Common_Area/AI/Loop-Engineering-Opencode-Research|Loop Engineering with opencode §7.2]]。
+
+## 相关笔记
+
+- [[03.Engineering/Common_Area/AI/Loop-Engineering|Loop Engineering（循环工程）— 概念速览]]
+- [[03.Engineering/Common_Area/AI/Loop-Engineering-Opencode-Research|Loop Engineering with opencode — 一手来源研究报告]]
+- [[03.Engineering/Common_Area/AI/Claude Code|Claude Code — `--worktree` / `isolation: worktree` 对照]]
+- [[03.Engineering/Common_Area/git/git tips|Git Tips]]
+- [[03.Engineering/Common_Area/git/git commit message specification|Commit Message 规范]]

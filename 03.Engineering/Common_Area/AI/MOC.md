@@ -28,6 +28,7 @@
 - [[03.Engineering/Common_Area/AI/Loop-Engineering-Opencode-Research|Loop Engineering with opencode — 一手来源研究报告（官方能力/缺口/框架/配方）]]
 - [[03.Engineering/Common_Area/AI/Harness-Engineering-自主迭代|Harness Engineering：让 Agent 自主迭代优化业务 Agent — 人机分工五步、落地三关、reward hacking 与擂台晋升]]
 - [[03.Engineering/Common_Area/AI/Harness-Engineering-五层架构与强制力|Harness Engineering：五层架构与强制力 — 定义/五层架构/Advice vs Enforcement/文档转化/OpenAI 百万行实验]]
+- [[03.Engineering/Common_Area/AI/Git Worktree 概念模型|Git Worktree — 共享对象库的多检出：内部结构 / 应用决策 / 环境坑（五件套之 Worktrees 的落地细节）]]
 
 ## 工具与 Harness 实践
 
