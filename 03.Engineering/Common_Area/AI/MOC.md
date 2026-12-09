@@ -1,3 +1,13 @@
+---
+tags:
+  - type/note
+  - MOC
+created: 2026-09-06
+updated: 2026-12-09
+status: active
+source:
+---
+
 # AI 辅助开发 · 内容地图
 
 > AI 编码方法论 / AI Agent / 工作流归档区。归口 `03.Engineering/Common_Area/AI/`。

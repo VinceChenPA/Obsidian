@@ -4,7 +4,7 @@ tags:
   - gcp
   - ai
 created: 2023-09-14
-updated: 2026-09-03
+updated: 2026-12-09
 status: done
 source:
 ---
@@ -22,11 +22,11 @@ how we use AI, embed in google workspace
 - coding
 
 **tech magic**
-![[IMG_20230912_143548.jpg]]
-![[IMG_20230912_143756.jpg]]
+![[99.Attachments/IMG_20230912_143548.jpg]]
+![[99.Attachments/IMG_20230912_143756.jpg]]
 - infra for AI
 - Foundation models
-![[IMG_20230912_144130.jpg]]
+![[99.Attachments/IMG_20230912_144130.jpg]]
 codey -> text-to-code model
 
 - area

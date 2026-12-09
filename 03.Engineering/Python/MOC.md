@@ -1,3 +1,13 @@
+---
+tags:
+  - type/note
+  - MOC
+created: 2026-05-04
+updated: 2026-12-09
+status: active
+source:
+---
+
 # Python · 内容地图
 
 ## 基础

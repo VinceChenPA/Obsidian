@@ -1,6 +1,6 @@
 ---
 created: 2023-09-11 23:04
-updated: 2026-10-09
+updated: 2026-12-09
 tags:
   - engineering/python
   - python/foundations
@@ -25,5 +25,5 @@ data.T
 data.reshape(row,col)
 
 **均方差公式**
-![[1694336192881.jpeg.png]]
-![[v2-21184944f2a379ccdd17786f6ed5da4c.jpeg]]
+![[99.Attachments/1694336192881.jpeg.png]]
+![[99.Attachments/v2-21184944f2a379ccdd17786f6ed5da4c.jpeg]]

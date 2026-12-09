@@ -1,3 +1,13 @@
+---
+tags:
+  - type/note
+  - MOC
+created: 2026-05-04
+updated: 2026-12-09
+status: active
+source:
+---
+
 # 个人 · 内容地图
 
 - [[06.Personal/发展方向|发展方向（AI + 量化）]]

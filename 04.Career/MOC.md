@@ -1,3 +1,13 @@
+---
+tags:
+  - type/note
+  - MOC
+created: 2026-05-04
+updated: 2026-12-09
+status: active
+source:
+---
+
 # 职业发展 · 内容地图
 
 - [[04.Career/IJP Interview|IJP 面试]]

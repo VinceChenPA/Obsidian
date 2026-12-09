@@ -3,7 +3,7 @@ created: 2023-09-12
 tags:
   - engineering/gcp
   - type/note
-updated: 2026-09-03
+updated: 2026-12-09
 status: done
 source:
 ---
@@ -16,8 +16,8 @@ Cloud Data Fusion is a fully managed, cloud-native, enterprise data integration 
 
 Data Fusion is ETL service integrated with GCP data services.
 
-![[Pasted image 20230912090858.png]]
-![[Pasted image 20230912091001.png]]
+![[99.Attachments/Pasted image 20230912090858.png]]
+![[99.Attachments/Pasted image 20230912091001.png]]
 
 **Cloud Data Fusion with Cloud Composer**
-![[Pasted image 20230912091048.png]]
+![[99.Attachments/Pasted image 20230912091048.png]]
