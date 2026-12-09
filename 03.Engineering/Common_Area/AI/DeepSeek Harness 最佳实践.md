@@ -5,9 +5,9 @@ tags:
   - DeepSeek-Harness
   - Agent-编排
 created: 2026-09-06
-updated: 2026-10-09
+updated: 2026-12-09
 status: done
-source: DeepSeek Harness 使用实践总结（会话经验）
+source: 98.Raw/2026-09-06-deepseek-harness-best-practices.meta.md
 ---
 # DeepSeek Harness 最佳实践
 

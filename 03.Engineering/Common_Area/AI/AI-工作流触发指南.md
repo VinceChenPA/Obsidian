@@ -4,9 +4,9 @@ tags:
   - AI
   - workflow
 created: 2026-09-13
-updated: 2026-09-13
+updated: 2026-12-09
 status: done
-source: AGENTS.md 工作流约定整理
+source: AGENTS.md
 ---
 
 # AI 工作流触发指南

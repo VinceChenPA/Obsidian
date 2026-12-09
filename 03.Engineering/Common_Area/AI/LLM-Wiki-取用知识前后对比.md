@@ -4,9 +4,9 @@ tags:
   - LLM-Wiki
   - knowledge-management
 created: 2026-09-13
-updated: 2026-10-09
+updated: 2026-12-09
 status: done
-source: 会话问答归档（Query）
+source: 98.Raw/2026-09-13-llm-wiki-query-comparison.meta.md
 ---
 
 # LLM Wiki 前后：取用知识的区别

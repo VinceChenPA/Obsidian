@@ -4,9 +4,9 @@ tags:
   - LLM-Wiki
   - knowledge-management
 created: 2026-09-13
-updated: 2026-10-09
+updated: 2026-12-09
 status: active
-source: llm-wiki.md 原文整理＋本库实践总结
+source: 03.Engineering/Common_Area/AI/llm-wiki.md
 ---
 
 # LLM Wiki 中文实践指南
