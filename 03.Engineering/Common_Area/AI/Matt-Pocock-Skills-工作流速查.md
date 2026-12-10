@@ -5,7 +5,7 @@ tags:
   - Matt-Pocock
   - Skills
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-10
 status: done
 source: 98.Raw/2026-11-30-matt-pocock-skills-workflow-guide.md
 ---
@@ -13,6 +13,7 @@ source: 98.Raw/2026-11-30-matt-pocock-skills-workflow-guide.md
 
 > 来源：微信公众号「AI时代的呐喊与彷徨」《Matt Pocock Skills 工作流指南》（2026-11-30，图片版）。本文是**提纯版**：把 8 张图压成决策表与判断点，去掉版式与装饰；原文转写与全部卡片文字见 [`98.Raw/2026-11-30-matt-pocock-skills-workflow-guide.md`](../../../98.Raw/2026-11-30-matt-pocock-skills-workflow-guide.md)，原图见 [图 01–08](#原图)。
 > 定位：这是**路由层**（什么情况用哪个技能、下一步去哪），技能本身的语义与版本沿革见 [[03.Engineering/Common_Area/AI/matt-pocock-skills|Matt Pocock Skills — AI 编码方法论]] 与 [[03.Engineering/Common_Area/AI/Matt-Pocock-AI-工作流详解|AI 工作流详解]]。
+> **版本提示（2026-12-10）**：本篇基于 2026-11-30 的 v1.2.3 八图；「会走的月亮井」2026-11-24 另发 **v1.3.2 单张速查图**，见 [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-日常速查图（v1.3.2）|日常速查图（v1.3.2）]]——卡点表扩到 10 项、主线补 `pr` 可选收尾，与本文无结论冲突。
 > 相关笔记：[[03.Engineering/Common_Area/AI/AI Workflow 编排（grill-with-docs × OpenSpec × Matt ticket flow）|AI 工作流编排]]、[[03.Engineering/Common_Area/AI/Spec-Driven Development|Spec-Driven Development]]、[[03.Engineering/Common_Area/AI/Coding Agent Harness 工程约束体系|Coding Agent Harness 工程约束体系]]
 
 ## 一句话结论
