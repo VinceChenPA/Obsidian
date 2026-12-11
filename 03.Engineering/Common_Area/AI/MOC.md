@@ -14,6 +14,8 @@ source:
 
 ## AI 编码方法论与 Skills
 
+> **Matt Pocock 系列读法（2026-12）**：基线 v1.2.3 → `matt-pocock-skills`（方法论）、`安装记录`、`AI 工作流详解`（7 阶段）；路由层 → `工作流速查`（8 图）；最新口径 → `日常速查图（v1.3.2）`（单图）与 `团队协作实践`（多人/多仓库续篇）。各页页首均有版本注记、结论不冲突；新读者先看「日常速查图」+「团队协作实践」，需要原理再回 `matt-pocock-skills`。
+
 - [[03.Engineering/Common_Area/AI/Coding Agent Harness 工程约束体系|Coding Agent Harness 工程约束体系 — 认知/代码库/验收三层 + 纠偏三问]]
 - [[03.Engineering/Common_Area/AI/Frontier-Engineering|Frontier Engineering（前沿工程）— Kiro 的 10 条原则]]
 - [[03.Engineering/Common_Area/AI/matt-pocock-skills|Matt Pocock Skills — AI 编码方法论（v1.2.3）]]

@@ -10,6 +10,7 @@ source:
 
 首次安装: 2026-06-29(仅 3 项)
 全量同步: 2026-09-06(对齐上游 v1.2.3)
+后续变化: 2026-12 上游已新增 `retro`/`implement-spec`/`pr` 等技能，`CONTEXT.md` 更名为 `GLOSSARY.md`；本页停留在 v1.2.3 的安装快照，未跟进这些增量
 环境: opencode (本机 + 阿里云服务器)
 安装路径: `~/.agents/skills/` (opencode + Claude Code 共享)
 

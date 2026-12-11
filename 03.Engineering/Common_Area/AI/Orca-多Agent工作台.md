@@ -26,6 +26,8 @@ source: 98.Raw/2026-12-11-orca-多agent工作台.md
 | 改动混一起 | 两个功能在同一目录，提交前难拆分 | 每任务一个 Git Worktree 工作区，各自改、各自验收 |
 | 手机接管慢 | 手机浏览器连 Remote Control 要等页面加载/配代理 | 原生移动端（iOS/Android）配对后直连会话 |
 
+![[99.Attachments/orca-workbench-00.webp|多 Agent 协作的四个痛点：窗口来回切 / 方案手动传 / 两项改动混一起 / 手机接管慢]]
+
 ## 四个核心概念
 
 | 概念 | 是什么 | 关键约束 |
@@ -37,6 +39,8 @@ source: 98.Raw/2026-12-11-orca-多agent工作台.md
 
 - Worktree = 物理目录，branch = 提交进度；同一仓库可开多个 Worktree，共享提交历史。原理见 [[03.Engineering/Common_Area/AI/Git Worktree 概念模型|Git Worktree 概念模型]]。
 - 支持的 Agent（文中列举）：Codex、Claude Code、Antigravity、DeepSeek Harness、Qoder CLI、OpenCode、Cursor CLI、GitHub Copilot CLI、Qwen Code 等；主界面左下角直接显示各 Agent 已用额度。
+
+![[99.Attachments/orca-workbench-10.webp|主界面三块：左侧项目与 Bot、中间聊天、右侧文件树]]
 
 ## 三种协作模式（选型口诀）
 
@@ -51,6 +55,8 @@ source: 98.Raw/2026-12-11-orca-多agent工作台.md
 - 按任务选模型省钱：整理需求/汇总反馈用 DeepSeek Flash 的 OpenCode；难查 Bug、多文件改造再上 Codex / Gemini。
 - 「接力」也是按成本分层的具体做法：便宜模型干粗活，贵模型只做难活。
 
+![[99.Attachments/orca-workbench-22.webp|一个项目、三个 Worktree：三个功能各占一块地、互不影响]]
+
 ## 安装与初始化
 
 1. 安装（macOS Homebrew）：`brew install --cask stablyai/orca/orca`；Windows/Linux 走官网 Download。
@@ -59,11 +65,15 @@ source: 98.Raw/2026-12-11-orca-多agent工作台.md
 4. 验收：导入项目 → 发一句「先读目录，告诉我这个项目做什么」→ 左侧有项目、右侧有文件树、Agent 能说对用途即跑通。
 5. Agent 列表为空时：终端运行 `orca agent installed` 查看识别结果；补装并登录后到 设置 → Agents 刷新。
 
+![[99.Attachments/orca-workbench-06.webp|首次引导：选「聊天」（推荐）还是「终端」]]
+
 ## Bot 的三个用法要点
 
 1. **让它记住固定规则**：在 Bot 聊天里说「以后写的草稿都放进 X 项目，帮我记住这条」，确认后对后续新聊天生效。
 2. **派任务说清三件事**：去哪找资料、要交什么、哪一步等你确认。
 3. **用依据防编造**：要求「已上线」的功能必须有版本记录或代码依据；团队共用时用 `Who can ask` 限定派任务的人。
+
+![[99.Attachments/orca-workbench-17.webp|Bot 主页：进行中 / 已关闭任务与自动化入口]]
 
 ## 手机接管：三种方案
 
@@ -72,6 +82,8 @@ source: 98.Raw/2026-12-11-orca-多agent工作台.md
 | **局域网直连** | 同一可信 Wi‑Fi；**不需要** Orca 账号 | 家里 / 公司工位 | 扫配对码后往正在跑的会话发一句，电脑即时响应 |
 | **官方中继 Orca Relay** | 电脑与手机登录同一 Orca 账号 | 出门走蜂窝网络 | 关 Wi‑Fi 切蜂窝重进会话发消息，电脑正常反馈 |
 | **自建服务器中转** | 自有服务器 + 已配好的 SSH | 想把手机接入限制在可控网络 | `orca pair --mobile --address <组网地址>` 生成二维码；核对转发日志 |
+
+![[99.Attachments/orca-workbench-26.webp|手机端「动态」页：Bots / 活跃会话 / 电脑列表与「配对电脑」]]
 
 - 配对入口：电脑端账户/状态菜单或 设置 → 手机配对；未扫的二维码默认 **10 分钟**过期。
 - **出门前必查三件事**：① Mac 保持唤醒（设置 → 代理 → 防止电脑休眠；**合盖仍会休眠**）② 网络在线 ③ Orca 窗口别关。
@@ -90,3 +102,9 @@ source: 98.Raw/2026-12-11-orca-多agent工作台.md
 - [[03.Engineering/Common_Area/AI/DeepSeek Harness 最佳实践|DeepSeek Harness 最佳实践]]、[[03.Engineering/Common_Area/AI/OpenCode-v2-架构深读|OpenCode v2 架构深读]]：文中列为可接入的 Agent；Orca 本身不提供模型，只做编排与可视化。
 - [[03.Engineering/Common_Area/AI/Matt-Pocock-AI-工作流详解|Matt Pocock AI 工作流详解]]：同属「按阶段分工 + 用便宜模型干粗活」的思路；Orca 把这套分工落到多 Agent 的产品界面。
 - 与 Codex 桌面端 Worktree 的差别（文中对比）：入口与「按任务找回」的方式不同，Codex 可用 Handoff 把对话与改动交接回本地目录。
+
+## 原文配图
+
+![[99.Attachments/orca-workbench-01.webp|Orca 官网：Ship 100x with the agent IDE]]
+
+原图来源：知乎正文（2026-12-11 补抓，共 30 张），已存 `99.Attachments/orca-workbench-00.webp` … `orca-workbench-29.webp`；正文按章节嵌入 7 张代表图（含本图），其余为同一教程的逐步截图。
