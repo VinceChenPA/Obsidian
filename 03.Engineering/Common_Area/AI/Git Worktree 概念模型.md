@@ -1,6 +1,6 @@
 ---
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-11
 tags:
   - type/note
   - engineering/git
@@ -104,5 +104,6 @@ Addy Osmani 五件套中的 **Worktrees** 指的就是本命令：让并行 agen
 - [[03.Engineering/Common_Area/AI/Loop-Engineering|Loop Engineering（循环工程）— 概念速览]]
 - [[03.Engineering/Common_Area/AI/Loop-Engineering-Opencode-Research|Loop Engineering with opencode — 一手来源研究报告]]
 - [[03.Engineering/Common_Area/AI/Claude Code|Claude Code — `--worktree` / `isolation: worktree` 对照]]
+- [[03.Engineering/Common_Area/AI/Orca-多Agent工作台|Orca 多 Agent 工作台 — 把 worktree 产品化：每任务一个工作区 + Bot 托管]]
 - [[03.Engineering/Common_Area/git/git tips|Git Tips]]
 - [[03.Engineering/Common_Area/git/git commit message specification|Commit Message 规范]]

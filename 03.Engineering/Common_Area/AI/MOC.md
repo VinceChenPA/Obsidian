@@ -3,7 +3,7 @@ tags:
   - type/note
   - MOC
 created: 2026-09-06
-updated: 2026-12-10
+updated: 2026-12-11
 status: active
 source:
 ---
@@ -48,6 +48,7 @@ source:
 - [[03.Engineering/Common_Area/AI/DSH Go 移动端接入|DSH Go 移动端接入 — 手机连本机 DSH：dshgo 插件、为何不能直连 3080、安装与安全边界]]
 - [[03.Engineering/Common_Area/AI/OpenCode-v2-架构深读|OpenCode v2 架构深读 — 把编码 agent 当数据库来设计（事件溯源/持久队列/压缩交接）]]
 - [[03.Engineering/Common_Area/AI/Claude Code|Claude Code — 规则文件/skill 布局/命令清单与 opencode·DSH 对照]]
+- [[03.Engineering/Common_Area/AI/Orca-多Agent工作台|Orca 多 Agent 工作台 — 一个窗口编排多 Agent：Worktree 工作区 / Bot 托管 / 手机接管]]
 - [[03.Engineering/Common_Area/AI/copilot vs opencode|copilot vs opencode]]
 - [[03.Engineering/Common_Area/AI/MCP|MCP 协议]]
 - [[03.Engineering/Common_Area/AI/Snippets|AI 编程环境五层概念（Rules/Memories/MCP/Skill/Workflow）]]
