@@ -2,7 +2,7 @@
 tags:
   - type/note
   - career/interview
-created: 2023-09-14 09:47
+created: 2023-09-14
 updated: 2026-10-09
 status: done
 source: 98.Raw/2023-09-12-IJP-Lead-Consultant-Specialist.md

@@ -1,5 +1,5 @@
 ---
-created: 2023-09-11 23:04
+created: 2023-09-11
 updated: 2026-12-09
 tags:
   - engineering/python
