@@ -51,7 +51,6 @@ source:
 - [[03.Engineering/Common_Area/AI/Claude Code|Claude Code — 规则文件/skill 布局/命令清单与 opencode·DSH 对照]]
 - [[03.Engineering/Common_Area/AI/Orca-多Agent工作台|Orca 多 Agent 工作台 — 一个窗口编排多 Agent：Worktree 工作区 / Bot 托管 / 手机接管]]
 - [[03.Engineering/Common_Area/AI/copilot vs opencode|copilot vs opencode]]
-- [[03.Engineering/Common_Area/AI/MCP|MCP 协议]]
 - [[03.Engineering/Common_Area/AI/Snippets|AI 编程环境五层概念（Rules/Memories/MCP/Skill/Workflow）]]
 
 ## 职业与观点

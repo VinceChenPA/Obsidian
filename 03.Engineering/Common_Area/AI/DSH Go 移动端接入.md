@@ -5,7 +5,7 @@ tags:
   - DSH
   - 移动端
 created: 2026-11-07
-updated: 2026-11-07
+updated: 2026-12-11
 status: done
 source: https://github.com/xiazhi88/dshgo + 本机 3080 实例排查
 ---
@@ -110,5 +110,4 @@ curl -s http://127.0.0.1:3080/__dshgo__/info
 
 - [[03.Engineering/Common_Area/AI/DeepSeek Harness 最佳实践|DeepSeek Harness 最佳实践]]
 - [[03.Engineering/Common_Area/AI/Super-Agent-架构（DSH）|Super-Agent 架构（DSH）]]
-- [[03.Engineering/Common_Area/AI/MCP|MCP 协议]]
 - 上游：[xiazhi88/dshgo](https://github.com/xiazhi88/dshgo)（App + 插件，MIT）

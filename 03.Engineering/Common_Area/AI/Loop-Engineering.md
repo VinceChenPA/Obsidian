@@ -1,6 +1,6 @@
 ---
 created: 2026-09-07
-updated: 2026-12-09
+updated: 2026-12-11
 tags:
   - type/note
   - engineering/ai
@@ -141,5 +141,4 @@ Loop 的力量不在任何单独步骤，而在于**闭环**：测试失败不�
 - [[03.Engineering/Common_Area/AI/Spec-Driven Development|Spec-Driven Development (SDD)]]
 - [[03.Engineering/Common_Area/AI/AI Agent 规则文件体系|AI Agent 规则文件体系]]
 - [[03.Engineering/Common_Area/AI/DeepSeek Harness 最佳实践|DeepSeek Harness 最佳实践]]
-- [[03.Engineering/Common_Area/AI/MCP|MCP 协议]]
 - [[03.Engineering/Common_Area/AI/Git Worktree 概念模型|Git Worktree 概念模型（Worktrees 件的落地细节）]]

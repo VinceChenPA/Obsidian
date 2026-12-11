@@ -1,6 +1,6 @@
 ---
 created: 2026-05-06
-updated: 2026-09-06
+updated: 2026-12-11
 tags:
   - type/note
   - engineering/ai
@@ -54,4 +54,4 @@ Claude Code，Rules对应CLAUDE.md。Memories分为手动编写的CLAUDE.md和Au
 
 工具在变，概念在变，底层的设计逻辑没变。搞明白每一层在干嘛，就不会被花里胡哨的功能名搞晕了。
 
-> 相关：[[03.Engineering/Common_Area/AI/AI Agent 规则文件体系|AI Agent 规则文件体系]]（本库落地 AGENTS.md/CONTEXT.md 的实践）、[[03.Engineering/Common_Area/AI/MCP|MCP 协议]]
+> 相关：[[03.Engineering/Common_Area/AI/AI Agent 规则文件体系|AI Agent 规则文件体系]]（本库落地 AGENTS.md/CONTEXT.md 的实践）
