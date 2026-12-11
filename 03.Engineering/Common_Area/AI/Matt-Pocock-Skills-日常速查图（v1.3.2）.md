@@ -5,7 +5,7 @@ tags:
   - Matt-Pocock
   - Skills
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 status: done
 source: 98.Raw/2026-11-24-matt-pocock-skills-daily-cheatsheet.md
 ---
@@ -97,3 +97,8 @@ grill-with-docs 讨论需求
 ## 原图
 
 ![[99.Attachments/matt-pocock-daily-cheatsheet-v1.3.2.webp|Matt Pocock Skills 日常速查图 v1.3.2]]
+
+## 相关笔记
+
+- [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-团队协作实践|团队协作实践（续篇）— 四个决策点 / 四条路径 / 跨仓库目录 / 工单任务图 / PR 分层]]
+- [[03.Engineering/Common_Area/AI/Matt-Pocock-AI-工作流详解|AI 工作流详解 — 单人六步主干与各阶段要点]]
