@@ -2,9 +2,9 @@
 tags:
   - type/note
 created: 2026-05-14
-updated: 2026-12-11
+updated: 2026-12-16
 status: done
-source:
+source: 98.Raw/2026-12-16-opencode-release-notes-2.4.4-to-2.5.1.md
 ---
 # opencode 版本记录
 
@@ -14,9 +14,10 @@ source:
 | 2026-09-25 | **2.0.16** | 迁移到 V2（官方 curl installer）。插件 API、Server API、CLI 配置均有破坏性变化，详见 [[03.Engineering/Common_Area/Linux/opencode-v2-migration\|opencode V1→V2 迁移记录]] |
 | 2026-10-20 | 2.1.0 | 上游发布首个 V2 稳定线（GitHub tag `v2.1.0`）；本机曾升级并留有备份（已清理） |
 | 约 2026-11-10 | 2.2.6 | 本机升级（`~/.opencode/bin/opencode.2.2.6.bak` 的 mtime 为 2026-11-10）；上游 `v2.2.6` 发布于 2026-11-06 |
-| 2026-12-05 | **2.4.5** | 从 **2.2.6** 升级（`opencode upgrade` 自动走 curl 通道）。**2.4.x CLI 变化**：`run` 用位置参数传消息（无 `-p`）、`mcp list`/`plugin list` 需服务运行中（stopped 时会误报空）、`--archived` 可让脚本化会话不进列表 |
+| 2026-12-05 | **2.4.5** | 从 **2.2.6** 升级（`opencode upgrade` 自动走 curl 通道）。**2.4.x CLI 变化**：`run` 用位置参数传消息（无 `-p`）、`mcp list`/`plugin list` 需服务运行中（stopped 时会误报空）、`--archived` 可让脚本化会话不进列表。**⚠️ 与 2026-12-16 实测矛盾，存疑**（见下一行） |
+| 2026-12-16 | **2.4.3（实测）** | 复查：`opencode --version` 输出 `opencode v2.4.3`；`~/.opencode/bin/` 只有 `opencode`（mtime 2026-12-02）、`opencode2` 包装、`opencode.2.4.2.bak`，**无 2.2.6 备份、无 2.4.5 痕迹**。上一条「12-05 已升到 2.4.5」与实测不符，原件保留待确认 |
 
-## 当前版本（V2.4.5，2026-12-05 起）
+## 当前版本（实测 v2.4.3，2026-12-16；12-05「2.4.5」记录存疑）
 
 - 路径: `~/.opencode/bin/opencode`（`opencode` 命令解析到它）
 - 安装方式: 官方 curl installer（单文件 ELF 二进制）
@@ -24,7 +25,21 @@ source:
 - 管理命令: `opencode service status|restart`、`opencode mcp list`、`opencode plugin list`、`opencode debug config|paths`、`opencode session list`、`opencode run [<message...>]`
 - V2 已移除 `opencode db` 子命令（记忆表改用 node:sqlite 直连）
 - npm 源: `https://registry.npmmirror.com`（淘宝镜像）
-- 上游最新（2026-12-11 查 GitHub tags）：**v2.5.1**（2026-12-09 发布，另有 v2.4.6 于 2026-12-08）；本机停在 2.4.5，未升级
+- 上游最新（2026-12-16 复查 GitHub releases）：**v2.5.1**（2026-12-09 发布；12-09 后无新正式版）；本机停在 2.4.3，落后 5 个版本（2.4.4 / 2.4.5 / 2.4.6 / 2.5.0 / 2.5.1）
+
+## v2.4.4–v2.5.1 更新要点（2026-12-16 复查；原文见 [[98.Raw/2026-12-16-opencode-release-notes-2.4.4-to-2.5.1|release notes raw]]）
+
+| 版本 | 发布日 | 要点 |
+|---|---|---|
+| v2.4.4 | 12-03 | HTTP 钩子可自定义模型响应（`session.http.request` 设 `event.response`）；设置面板独立窗口 + 5 色色卡主题选择器；粘贴 session ID / `opencode://session/<id>` 深链跳转；Gemini·DeepSeek 默认头超时提到 10 分钟；ripgrep 15.2.0 |
+| v2.4.5 | 12-04 | **MCP 断线自愈**（服务器掉线工具列表保留、下次调用重连，`mcp_resilience` 实验开关移除）；Desktop 问题交互 UI + 自动化「Run now」；无默认模型时 `run` 自动用最近会话的模型；ripgrep 16.0.0 |
+| v2.4.6 | 12-08 | Gemini native 路径**音视频读取**（15 种格式，滚动配额 60MiB/4 段 → 30MiB/2 段）；媒体/超大请求自动裁剪恢复；Desktop 粘贴图片生成 `@filename` 提及；`experimental.server.pair` 可禁远程配对 |
+| v2.5.0 | 12-09 | **远程 MCP 按配置跨目录复用一条连接**（`pool: false` 关）；Copilot Auto 三档（Efficiency / Balance / Intelligence）；revert 从指令状态快照恢复并保留 prompt cache；**升级注意**：`plugin.use` 收紧——Git/URL 插件要精确来源白名单，`allow acme-*` 通配不再匹配，`deny *` 下直接拦 |
+| v2.5.1 | 12-09 | Desktop 多标签性能；模型/agent 选择器跟随其他客户端；Claude Agent 配额用尽报 quota 错误不重试；MCP Apps `ui://` 资源不进模型资源列表；修 revert 位置 / OpenAI 结构化拒答 / Code Mode 子调用 |
+
+- 旁支（与 v2 正式线分开，不用跟）：`opencode-native 0.1.0-preview.1..6`（tag 前缀 `cli-rs-`，12-08～12-11，Rust CLI 预览线）、`process-daemon v0.6.1`（12-11）
+- 升级：`opencode upgrade`（或 `opencode upgrade 2.5.1`）；升级前 `opencode plugin list` 看有无非 npm registry 的 Git/URL 插件（受 2.5.0 策略收紧影响）
+- 沙箱限制：`~/.opencode/bin` 与 `~/.local/share/opencode` 在 DSH 写入边界外，升级须在真实终端跑
 
 ## 遗留 V1（勿用于当前数据）
 
