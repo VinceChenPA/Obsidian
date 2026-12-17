@@ -100,6 +100,69 @@ git worktree repair [<path>...]              # 手动移动/删除后修复链�
 | 无原生支持 | `dsh worktree` 被当 profile 名；opencode 无 `--worktree`（那是 Claude Code 的 `--worktree` / `isolation: worktree`） | 手敲 git 命令 |
 | 同分支互斥 | 三副本若都用 worktree 指向同一分支会互撞 | 副本场景用 clone |
 
+## 自动化 / Agent 任务隔离（2026-12-16 会话）
+
+来源：[[98.Raw/2026-12-16-git-worktree-自动化隔离|会话原始答复（2026-12-16）]]。核心原则：**worktree 是一次性资源，生命周期归编排器；agent 只在自己目录里干活。**
+
+**布局**：工作树放主工作目录之外的**持久**目录（不要 `/tmp`，见上节〈环境坑〉）。裸仓库只做共享对象库：
+
+```
+repo.git/          # bare：共享对象库；普通主仓库亦可
+work/
+  task-a/          # 分支 agent/task-a
+  task-a.patch     # 失败时留的证据
+```
+
+**生命周期**：
+
+| 阶段 | 动作 |
+|---|---|
+| 准备 | `git fetch --prune origin`、`git worktree prune` |
+| 创建 | `git worktree add -b agent/<id> <dir> origin/main` |
+| 注入 | 新工作树不含未跟踪文件：`.env` / 密钥 / 本地配置要显式放进去 |
+| 运行 | `( cd "$WT" && timeout -k 10s 30m bash -c "$AGENT_CMD" )`，记录退出码 |
+| 留证 | `git add -A && git diff --cached --binary > <id>.patch` |
+| 成功 | 提交 → `git push -u origin agent/<id>` → PR / 评审 |
+| 失败 | 保留 worktree + patch 排查；决定丢弃再 `worktree remove --force` |
+| 收尾 | `worktree remove` → `branch -d` → 可选 `push origin --delete` |
+
+**可抄骨架**（Linux/bash 示例；成功 / 失败路径均实测；正式用需补「同名 worktree / 分支已存在」守卫）：
+
+```bash
+set -euo pipefail
+TASK_ID=task-a; BRANCH="agent/$TASK_ID"; WT="/path/to/work/$TASK_ID"
+git -C /path/to/repo.git fetch --prune origin
+git -C /path/to/repo.git worktree prune
+git -C /path/to/repo.git worktree add -b "$BRANCH" "$WT" origin/main
+
+# 先注入 .env 等未跟踪文件，再运行 agent
+set +e
+( cd "$WT" && timeout -k 10s 30m bash -c "$AGENT_CMD" )
+rc=$?
+set -e
+
+git -C "$WT" add -A
+git -C "$WT" diff --cached --quiet || \
+  git -C "$WT" diff --cached --binary > "/path/to/work/$TASK_ID.patch"
+[ "$rc" -eq 0 ] || { echo "failed; worktree kept"; exit "$rc"; }
+git -C "$WT" diff --cached --quiet || git -C "$WT" commit -m "agent: $TASK_ID"
+git -C "$WT" push -u origin "$BRANCH"
+```
+
+**隔离要处理的细节**：
+
+- **分支唯一**：一个任务一个分支 / attempt；重试先清理旧 worktree 或换 attempt 后缀。同名目录与分支要拒绝，避免并发任务共用分支。
+- **基线要新**：先 fetch，从 `origin/main` 建，不用本地陈旧 `main`。
+- **未跟踪文件不复制**：`.env`、证书、本地配置要注入；worktree 不隔离密钥。
+- **共享的是整套策略面**：objects / refs / config / hooks / stash 共享；hooks 或 config 改动全库生效；agent 不应自行 `prune` / `gc` / `remove`。
+- **机器解析**：用 `git worktree list --porcelain`，不要解析人看的列表输出。
+- **超时与孤儿**：用 `timeout`，崩溃后用 `prune`；残留进程需杀进程组。
+- **依赖与端口**：`node_modules` 与构建缓存每树一份（注意磁盘增长）；并行跑服务时注意端口冲突。
+- **force remove 会丢改动**：先留 patch 再 force。
+- **submodule**：新树中手动 `git submodule update --init --recursive`。
+- **不是安全沙箱**：同用户、同凭据、同网络；不可信代码需容器 / VM。
+- **对接 runner**：把工作目录设为 worktree 路径（opencode 用 `--dir`；DSH 把 subagent 的 `cwd` 或会话 workspace 指过去）。
+
 ## 与 Loop Engineering 的关系
 
 Addy Osmani 五件套中的 **Worktrees** 指的就是本命令：让并行 agent 的检出物理隔离（"One agent's edits literally can not touch the other one's checkout"）。maker/checker 分工时，checker 在独立 worktree 里读代码，maker 的未提交改动不会污染判断。详见 [[03.Engineering/Common_Area/AI/Loop-Engineering-Opencode-Research|Loop Engineering with opencode §7.2]]。
@@ -118,6 +181,7 @@ Addy Osmani 五件套中的 **Worktrees** 指的就是本命令：让并行 agen
 ## 来源
 
 - [[98.Raw/2026-12-09-git-worktree-概念与应用|会话原始答复（2026-12-09）]]
+- [[98.Raw/2026-12-16-git-worktree-自动化隔离|会话原始答复（2026-12-16，自动化 / Agent 隔离）]]
 - [[98.Raw/2026-12-17-zhihu-git-worktree|知乎专栏《重新认识10年未被重视的Git原生功能：Git Worktree》（misterz，2026-12-17 抓取）]]
 
 ## 相关笔记
