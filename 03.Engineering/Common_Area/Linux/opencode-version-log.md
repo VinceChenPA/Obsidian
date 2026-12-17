@@ -15,13 +15,14 @@ source: 98.Raw/2026-12-16-opencode-release-notes-2.4.4-to-2.5.1.md
 | 2026-10-20 | **阿里云副本**（用户 2026-12-17 确认；12-11 另一副本补录） | 2.1.0 | 上游发布首个 V2 稳定线（GitHub tag `v2.1.0`）；该副本曾升级并留有备份（已清理） |
 | 约 2026-11-10 | **阿里云副本**（用户 2026-12-17 确认；12-11 另一副本补录） | 2.2.6 | 该副本升级（`~/.opencode/bin/opencode.2.2.6.bak` 的 mtime 为 2026-11-10）；上游 `v2.2.6` 发布于 2026-11-06 |
 | 2026-12-05 | **阿里云副本**（用户 2026-12-17 确认归属） | **2.4.5** | 从 **2.2.6** 升级（`opencode upgrade` 自动走 curl 通道）。**2.4.x CLI 变化**：`run` 用位置参数传消息（无 `-p`）、`mcp list`/`plugin list` 需服务运行中（stopped 时会误报空）、`--archived` 可让脚本化会话不进列表 |
-| 2026-12-16 | **个人主机**（Debian 13 trixie，hostname `vince`，15 GB，本机实测） | **2.4.3** | `opencode --version` → `opencode v2.4.3`；`~/.opencode/bin/` 仅 `opencode`（mtime 2026-12-02）、`opencode2` 包装、`opencode.2.4.2.bak`（无 2.2.6 备份、无 2.4.5 痕迹）。与阿里云副本 2.4.5 不冲突：是两处不同机器的状态（2026-12-17 按「跨副本状态校验」归因） |
+| 2026-12-16 | **个人主机**（Debian 13 trixie，hostname `vince`，15 GB，本机实测） | **2.4.3** | `opencode --version` → `opencode v2.4.3`；`~/.opencode/bin/` 仅 `opencode`（mtime 2026-12-02）、`opencode2` 包装、`opencode.2.4.2.bak`（无 2.2.6 备份、无 2.4.5 痕迹）。与阿里云副本 2.4.5 不冲突：是两处不同机器的状态（2026-12-17 按「跨副本状态校验」归因）。**已被 2026-12-16 22:03 升级至 2.5.1 取代** |
+| 2026-12-16 22:03 | **个人主机**（Debian 13 trixie，hostname `vince`，15 GB，本机实测） | **2.5.1** | 当晚 `opencode upgrade` 升级：`~/.opencode/bin/` 目录与 `opencode2` mtime 2026-12-16 22:03:31，二进制 274,344,112 字节（原 275,695,792）；2026-12-17 复查 `opencode --version` → `opencode v2.5.1`（上游最新，落后 0） |
 
 ## 各副本当前版本（按机器分别记录，勿互相覆盖）
 
 | 机器 / 副本 | 观测日期 | 版本 | 依据 |
 |---|---|---|---|
-| 个人主机（Debian 13 trixie，hostname `vince`，15 GB） | 2026-12-16 | **2.4.3** | 本机 `opencode --version`；`~/.opencode/bin/opencode` mtime 2026-12-02 |
+| 个人主机（Debian 13 trixie，hostname `vince`，15 GB） | 2026-12-17 | **2.5.1** | 本机 `opencode --version`；`~/.opencode/bin` mtime 2026-12-16 22:03:31（12-16 晚由 2.4.3 升级） |
 | 阿里云副本（阿里云 Debian 13，2 核 1.6 GB） | 2026-12-05 | **2.4.5** | 另一副本 2026-12-11 补录，用户 2026-12-17 确认归属；本机无法复核 |
 
 通用（与机器无关）：
@@ -32,7 +33,7 @@ source: 98.Raw/2026-12-16-opencode-release-notes-2.4.4-to-2.5.1.md
 - 管理命令: `opencode service status|restart`、`opencode mcp list`、`opencode plugin list`、`opencode debug config|paths`、`opencode session list`、`opencode run [<message...>]`
 - V2 已移除 `opencode db` 子命令（记忆表改用 node:sqlite 直连）
 - npm 源: `https://registry.npmmirror.com`（淘宝镜像）
-- 上游最新（2026-12-16 复查 GitHub releases）：**v2.5.1**（2026-12-09 发布；12-09 后无新正式版）。个人主机 2.4.3 落后 5 个版本（2.4.4 / 2.4.5 / 2.4.6 / 2.5.0 / 2.5.1）；阿里云副本记录停在 2.4.5，落后 3 个（2.4.6 / 2.5.0 / 2.5.1）
+- 上游最新（2026-12-17 复查 GitHub releases）：**v2.5.1**（2026-12-09 发布；12-09 后无新正式版）。个人主机 2.5.1 已是最新（落后 0）；阿里云副本记录停在 2.4.5，落后 3 个（2.4.6 / 2.5.0 / 2.5.1）
 
 ## v2.4.4–v2.5.1 更新要点（2026-12-16 复查；原文见 [[98.Raw/2026-12-16-opencode-release-notes-2.4.4-to-2.5.1|release notes raw]]）
 
