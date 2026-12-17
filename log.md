@@ -89,3 +89,5 @@
 
 ## [2026-12-17] ingest | 知乎专栏《重新认识10年未被重视的Git原生功能：Git Worktree》（misterz）：原文落 `98.Raw/2026-12-17-zhihu-git-worktree.md`（zhihu-mcp 抓取，正文未删改，插图未抓）；提纯并入 [[03.Engineering/Common_Area/AI/Git Worktree 概念模型|Git Worktree 概念模型]]——补 AI 编程带火背景、Claude Code Worktree 关系、优势/限制、move/unlock/repair 命令；实测纠正原文「会复制未被 .gitignore 忽略的文件」的说法（只检出已跟踪文件，未跟踪文件不复制）；未新建重复笔记，AI/MOC 既有条目不变
 ## [2026-12-17] query | 补全 [[03.Engineering/Common_Area/AI/Git Worktree 概念模型|Git Worktree 概念模型]]：新增「自动化 / Agent 任务隔离」——布局（bare 共享库 + 持久 work 目录）、生命周期表（fetch+prune → add -b agent/<id> origin/main → 注入未跟踪文件 → timeout 运行 → 留 patch → 成功 commit/push/PR 或失败留证 → remove/branch -d）、成功 / 失败双路径实测的 bash 骨架、隔离细节清单（分支唯一、origin 基线、.env 不复制、共享 common dir、list --porcelain、超时 / 孤儿、依赖与端口、force remove 先留证、submodule、非安全沙箱、runner 对接）；原文落 `98.Raw/2026-12-16-git-worktree-自动化隔离.md`；AI/MOC 条目描述同步
+
+## [2026-12-17] lint | AGENTS.md 新增「跨副本状态校验」：机器状态断言须标注适用机器/环境与观测日期，不把当前副本观测当成其他机器状态，跨机器差异保留并标注、不静默覆盖，更新只改本机对应记录；Lint 内容层同步加入对应检查
