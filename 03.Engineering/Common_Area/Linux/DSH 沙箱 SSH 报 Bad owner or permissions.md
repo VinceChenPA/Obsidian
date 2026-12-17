@@ -1,6 +1,6 @@
 ---
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-17
 tags:
   - type/note
   - Linux
@@ -12,6 +12,8 @@ source: 98.Raw/2026-12-09-dsh-sandbox-ssh-config-nobody.md
 ---
 
 # DSH 沙箱 SSH 报 Bad owner or permissions
+
+> 适用环境：DSH 沙箱会话（bwrap + userns）；观测于**个人主机**（Debian 13，hostname `vince`），2026-12-09。同机真实终端不受影响。
 
 ## 症状
 
