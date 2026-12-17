@@ -514,6 +514,8 @@ jobs:
 | `isolation: worktree`、`--worktree` | 无同名 flag；靠 shell 侧 `git worktree` + `opencode run --dir` | 同能力、不同操作面（开源 CLI 本就 headless 化，差异小） |
 | Hooks（事件驱动触发） | plugins 事件钩子（session.idle / tool.execute / command 等）+ GitHub 事件 | **能力齐平甚至更广** |
 
+> **2026-12-17 更新**：以上为 2026-09-07 的 opencode 快照。V2 已新增原生 worktree 能力（`opencode run --worktree` 自 v2.2.6，GUI 选择器与 SDK worktree API 也在 V2 提供）；表中「无同名 flag / 用 `opencode run --dir`」及 L3 配方的 `--dir` 属 V1 写法。详见 [[03.Engineering/Common_Area/AI/Git Worktree 概念模型|Git Worktree 概念模型]]〈opencode 与 DSH 的 worktree 集成〉。
+
 ### 6.3 补位方案（三层，均为事实可组合项）
 
 1. **固定节奏 = cron/systemd + `opencode run`**：把 6.1 的 fixed interval 翻译为 cron 行（见 4.2 示例），prompt 中强制先读 `STATE.md` 与 SKILL。

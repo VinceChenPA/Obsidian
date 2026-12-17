@@ -102,6 +102,8 @@ git worktree repair [<path>...]              # 手动移动/删除后修复链�
 | 无原生支持 | `dsh worktree` 被当 profile 名；opencode 无 `--worktree`（那是 Claude Code 的 `--worktree` / `isolation: worktree`） | 手敲 git 命令 |
 | 同分支互斥 | 三副本若都用 worktree 指向同一分支会互撞 | 副本场景用 clone |
 
+> **2026-12-17 核实更新**：上表「无原生支持」一行已被当前版本取代——opencode V2 已内建 worktree（CLI / GUI / SDK），DSH 0.2.2-rc.3 也有官方实验 forge bundle（默认未启用）；V1 仍无原生 worktree 管理。详见下文〈opencode 与 DSH 的 worktree 集成〉。
+
 ## 自动化 / Agent 任务隔离（2026-12-16 会话）
 
 来源：[[98.Raw/2026-12-16-git-worktree-自动化隔离|会话原始答复（2026-12-16）]]。核心原则：**worktree 是一次性资源，生命周期归编排器；agent 只在自己目录里干活。**
@@ -163,7 +165,7 @@ git -C "$WT" push -u origin "$BRANCH"
 - **force remove 会丢改动**：先留 patch 再 force。
 - **submodule**：新树中手动 `git submodule update --init --recursive`。
 - **不是安全沙箱**：同用户、同凭据、同网络；不可信代码需容器 / VM。
-- **对接 runner**：把工作目录设为 worktree 路径（opencode 用 `--dir`；DSH 把 subagent 的 `cwd` 或会话 workspace 指过去）。
+- **对接 runner**：把工作目录设为 worktree 路径（2026-12-16 记录：opencode 用 `--dir`；DSH 把 subagent 的 `cwd` 或会话 workspace 指过去。**2026-12-17 更正**：`--dir` 是 opencode V1 的写法，V2 已用 `run --worktree` 或直接进入 worktree 后运行；DSH 的 forge / headless 用法见下文〈opencode 与 DSH 的 worktree 集成〉）。
 
 ## AI Coding 平台视角（2026-12-17 知乎 koala）
 
@@ -178,6 +180,52 @@ git -C "$WT" push -u origin "$BRANCH"
 - **不隔离运行环境**：端口、数据库、容器名、缓存目录、外部服务都需另行分配；工具链还要检查写死绝对路径的脚本、只读主目录配置的构建工具、扫描全目录的 IDE / 监听器、假设 `.git` 是目录的旧工具。
 - **适用清单**：人与 AI 同时工作、多 Agent 并行、长重构 / 迁移、主目录有未提交修改、同时试多个方案、高风险自动修复；不必：只读代码、单人单任务小改、目录干净且不并行、工具链不兼容、磁盘紧张。
 - **安全边界**：worktree 不是沙箱；需要允许路径、文件系统 / 容器沙箱、命令审批、网络与凭据控制、操作日志与 diff 审查，而不是仅靠 prompt。
+
+## opencode 与 DSH 的 worktree 集成（2026-12-17 会话）
+
+来源：[[98.Raw/2026-12-17-opencode-dsh-worktree|会话原始答复（2026-12-17）]]。本机环境（阿里云 2C/1.6G，2026-12-17 实测）：opencode v2.4.5、DSH 0.2.2-rc.3、系统 V1 1.14.50。
+
+### opencode
+
+| 版本 | 原生 worktree | 用法 |
+|---|---|---|
+| **V1**（1.14.50） | ❌ 无 worktree 管理 | 手工 `git worktree add` 后 `opencode <dir>`（TUI）或 `opencode run --dir <dir> "..."`；`context.worktree` 只是工作树根路径，不是管理功能 |
+| **V2**（2.4.5） | ✅ | `opencode run --worktree[=name] "..."`（v2.2.6+）；Desktop 新会话可选 worktree（`Ctrl+Alt+O` / `Ctrl+Alt+B`）；SDK `worktree.create/refresh/remove`；插件可用 `ctx.worktree.transform` |
+
+- V2 落点：`worktree.directory`（相对 canonical checkout；默认服务数据目录 `worktree/<projectID 前 6 位>`）。
+- V2 `run --help` 无 `--dir`；进入 worktree 后直接运行，或 TUI 用 `opencode <directory>`。
+- V1 想自动建 / 列 / 删 worktree 需第三方插件（如 `opencode-gitwt`，要求 V1 1.19.3+；非原生）。
+
+### DSH
+
+本机 web profile 只有 `dsh-base` / `dsh-web-app`，**forge 未启用**。
+
+**A. Web/Desktop：启用官方「变更请求与工作树」bundle**
+
+- 新会话有「工作树」选项；默认 `<checkout>/.agents/worktrees/`，分支 `dsh-<Session id 前 8 位>-<4 位 hex>`；Session cwd 切进 worktree。
+- 模型工具 `create_worktree({ name?, from? })`：返回 `path` / `branch` / `baseCommit` / `repositoryRoot` 并切换 cwd；离开用 `working_directory({ cd })`。
+- 归档清理：只回收自己创建的、干净且无引用的 worktree；分支与提交保留；插件页可设「归档时不删除工作树」。
+- 限制：项目本身是 linked worktree 时该选项不可用；`workspace-write` 下 checkout 与 Git common dir 必须在可写根内。
+
+**B. headless / 外部 worktree**
+
+```bash
+git worktree add -b agent/fix-123 ../wt-fix-123 origin/main
+cd ../wt-fix-123
+git_dir=$(git rev-parse --path-format=absolute --git-common-dir)
+dsh headless --permission-mode workspace-write \
+  --add-dir "$git_dir" --json - < task.txt > run.jsonl
+```
+
+- `--add-dir "$git_dir"` 是共享 Git 元数据写权限，不授予父 checkout 的源文件；仅可信任务使用。
+- 读 `run.jsonl` 的 `sessionId`，用 `--session-id` 在同一 worktree 续跑，同样带 `--add-dir`。
+- DSH 写边界固定为会话 workspace，`cd` 不扩大；手工 worktree 要么建在 workspace 内，要么以它作为会话 workspace / headless cwd。
+
+### 两个工具一起用
+
+- 同一 worktree 同时只留一个写入者；并行任务各用 worktree 与分支。
+- 归属各自管理：DSH 归档只清理它创建的 worktree，opencode 只认自己的记录；交接后清理手工 `git worktree remove`。
+- 共享 `.git` 的不变量不变；未跟踪 `.env`、依赖、端口、数据库不随 worktree 隔离。
 
 ## 与 Loop Engineering 的关系
 
@@ -198,6 +246,7 @@ Addy Osmani 五件套中的 **Worktrees** 指的就是本命令：让并行 agen
 
 - [[98.Raw/2026-12-09-git-worktree-概念与应用|会话原始答复（2026-12-09）]]
 - [[98.Raw/2026-12-16-git-worktree-自动化隔离|会话原始答复（2026-12-16，自动化 / Agent 隔离）]]
+- [[98.Raw/2026-12-17-opencode-dsh-worktree|会话原始答复（2026-12-17，opencode / DSH worktree 集成）]]
 - [[98.Raw/2026-12-17-zhihu-git-worktree|知乎专栏《重新认识10年未被重视的Git原生功能：Git Worktree》（misterz，2026-12-17 抓取）]]
 - [[98.Raw/2026-12-17-zhihu-git-worktree-ai-coding|知乎专栏《多AI一起写代码就乱？Git Worktree才是 AI Coding 的正确打开方式》（koala，2026-12-17 抓取）]]
 
