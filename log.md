@@ -92,3 +92,4 @@
 
 ## [2026-12-17] lint | AGENTS.md 新增「跨副本状态校验」：机器状态断言须标注适用机器/环境与观测日期，不把当前副本观测当成其他机器状态，跨机器差异保留并标注、不静默覆盖，更新只改本机对应记录；Lint 内容层同步加入对应检查
 ## [2026-12-17] query | 按「跨副本状态校验」重写 [[03.Engineering/Common_Area/Linux/opencode-version-log|opencode 版本记录]] 的机器归属：用户确认 2026-12-05 的 **2.4.5** 属**阿里云副本**（阿里云 Debian 13 2 核 1.6 GB，2026-12-11 另一副本补录、本机无法复核）；2026-12-16 的 **2.4.3** 属**个人主机**（Debian 13，hostname `vince`，15 GB，本机实测）——两者不冲突，撤销「存疑」标注；版本表新增「机器 / 副本」列（历史行标未标注），「当前版本」改为各副本分列 + 通用项，升级注意与 `~/.opencode/bin` 限制补观测机器/日期；顺带给 [[03.Engineering/Common_Area/AI/Git Worktree 概念模型|Git Worktree 概念模型]]「环境坑」与 [[03.Engineering/Common_Area/Linux/DSH 沙箱 SSH 报 Bad owner or permissions|DSH 沙箱 SSH 报 Bad owner or permissions]] 补适用机器/环境与观测日期标注
+## [2026-12-17] edit | 用户确认 2026-10-20 的 2.1.0 与约 2026-11-10 的 2.2.6 同属**阿里云副本**，[[03.Engineering/Common_Area/Linux/opencode-version-log|opencode 版本记录]] 两行的「机器 / 副本」列由「未标注」改为「阿里云副本（用户 2026-12-17 确认；12-11 另一副本补录）」；仅剩 2026-05-14 与 2026-09-25 两条早期记录仍为未标注
