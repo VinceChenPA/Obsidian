@@ -1,6 +1,6 @@
 ---
 created: 2026-12-09
-updated: 2026-12-11
+updated: 2026-12-17
 tags:
   - type/note
   - engineering/git
@@ -15,6 +15,8 @@ source: 98.Raw/2026-12-09-git-worktree-概念与应用.md
 > 一句话：**同一仓库的第二（第 N）个检出视图——共享一份历史与对象库，独占一份工作区状态（分支 / 索引 / 未提交改动）。**
 
 git 2.5（2015）起内建，前身是 `contrib/worktree/git-new-workdir`。它把「仓库状态」与「工作区状态」解耦：前者一份，后者可多份。
+
+> 补充来源（2026-12-17 抓取）：知乎专栏 misterz《重新认识10年未被重视的Git原生功能：Git Worktree》，原文见 [[98.Raw/2026-12-17-zhihu-git-worktree|zhihu 原文]]。该文与本文重叠处一致；增量内容与一处需纠正的表述见下文「知乎文章的视角」。
 
 ## 共享与独立的边界（决定一切行为）
 
@@ -84,6 +86,9 @@ git worktree add --detach ../wt-look d09aeab # 临时看提交，不占分支
 git worktree list                            # 全部 worktree
 git worktree prune                           # 清理失效登记
 git worktree lock ../wt-long                 # 防误删（可移动介质）
+git worktree unlock ../wt-long               # 解除锁定
+git worktree move ../wt-old ../wt-new        # 移动工作树并更新链接
+git worktree repair [<path>...]              # 手动移动/删除后修复链接
 ```
 
 ## 环境坑（本机实测，2026-12-09）
@@ -98,6 +103,22 @@ git worktree lock ../wt-long                 # 防误删（可移动介质）
 ## 与 Loop Engineering 的关系
 
 Addy Osmani 五件套中的 **Worktrees** 指的就是本命令：让并行 agent 的检出物理隔离（"One agent's edits literally can not touch the other one's checkout"）。maker/checker 分工时，checker 在独立 worktree 里读代码，maker 的未提交改动不会污染判断。详见 [[03.Engineering/Common_Area/AI/Loop-Engineering-Opencode-Research|Loop Engineering with opencode §7.2]]。
+
+## 知乎文章的视角（2026-12-17 补齐）
+
+来源：misterz《重新认识10年未被重视的Git原生功能：Git Worktree》（原文见 [[98.Raw/2026-12-17-zhihu-git-worktree|raw]]）。增量要点：
+
+- **为什么现在火**：worktree 2015 年随 Git 2.5 内建，此前主流是「单一项目、单一分支、单一任务」的串行工作流；AI 编程（尤其 Claude Code Worktree）带来大量并行任务，才把它带火。作者由 Claude Code Worktree 入门，并指出其仍有使用限制，需原生 git worktree 配合（Claude Code 侧见 [[03.Engineering/Common_Area/AI/Claude Code|Claude Code]]）。
+- **优势**：真正的并行开发；消除切分支时 stash / 提交未完成代码的环境切换成本。
+- **限制**：单一分支锁定（同分支不能两处检出）；额外磁盘占用；管理成本上升。
+- **目录结构**：附属 worktree 的 `.git` 是指针文件，内容形如 `gitdir: <主库>/.git/worktrees/<name>`；登记信息位于 `<主库>/.git/worktrees/`。
+
+> **纠正（2026-12-17 实测）**：文章称 worktree 会复制「未被 `.gitignore` 忽略的文件」，这不准确。实测 `git worktree add` 只检出目标分支提交中**已跟踪**的文件；主工作区的**未跟踪文件（即使未被 `.gitignore` 忽略）不会复制**，被忽略的文件更不会。worktree 不携带主工作区的未提交改动。
+
+## 来源
+
+- [[98.Raw/2026-12-09-git-worktree-概念与应用|会话原始答复（2026-12-09）]]
+- [[98.Raw/2026-12-17-zhihu-git-worktree|知乎专栏《重新认识10年未被重视的Git原生功能：Git Worktree》（misterz，2026-12-17 抓取）]]
 
 ## 相关笔记
 
