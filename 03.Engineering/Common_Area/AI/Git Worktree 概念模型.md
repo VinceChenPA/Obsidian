@@ -18,6 +18,8 @@ git 2.5（2015）起内建，前身是 `contrib/worktree/git-new-workdir`。它�
 
 > 补充来源（2026-12-17 抓取）：知乎专栏 misterz《重新认识10年未被重视的Git原生功能：Git Worktree》，原文见 [[98.Raw/2026-12-17-zhihu-git-worktree|zhihu 原文]]。该文与本文重叠处一致；增量内容与一处需纠正的表述见下文「知乎文章的视角」。
 
+> 补充来源（2026-12-17）：知乎专栏 koala《多AI一起写代码就乱？Git Worktree才是 AI Coding 的正确打开方式》，原文见 [[98.Raw/2026-12-17-zhihu-git-worktree-ai-coding|raw]]；平台层增量见下文「AI Coding 平台视角」。
+
 ## 共享与独立的边界（决定一切行为）
 
 | 归属 | 内容 | 推论 |
@@ -163,6 +165,20 @@ git -C "$WT" push -u origin "$BRANCH"
 - **不是安全沙箱**：同用户、同凭据、同网络；不可信代码需容器 / VM。
 - **对接 runner**：把工作目录设为 worktree 路径（opencode 用 `--dir`；DSH 把 subagent 的 `cwd` 或会话 workspace 指过去）。
 
+## AI Coding 平台视角（2026-12-17 知乎 koala）
+
+来源：koala《多AI一起写代码就乱？Git Worktree才是 AI Coding 的正确打开方式》，原文见 [[98.Raw/2026-12-17-zhihu-git-worktree-ai-coding|raw]]。与上文一致的不再重复，增量如下：
+
+- **追踪关系**：`一个任务 → 一个分支 → 一个 worktree → 一组变更 → 一个 MR/PR`。平台持久化 `taskId → repository → branch → worktreePath → baseCommit`，用于恢复会话、生成 diff、继续执行与清理。
+- **执行器硬校验**：显式传绝对路径 cwd，不依赖终端当前目录；启动前核对 `realpath(cwd) == registeredWorktreePath`、当前分支 == 期望分支、`HEAD` 与 `baseCommit` 相符，不符立即停止。
+- **写范围**：允许写入的根限制在 worktree 内，越界拒绝或人工批准；只在 prompt 里写「不要修改其他目录」不构成安全边界。
+- **同目录验证**：修改、格式化、测试、diff、提交都在同一个 worktree 完成，避免「A 改、B 测」的伪成功。
+- **清理条件**：改动已提交并推送、MR/PR 已创建或任务明确放弃、worktree 无未提交文件、用户确认不再恢复现场——全部满足才自动 remove。
+- **Git 状态**：不会拿主目录与 worktree 逐文件比较；各 worktree 用自己的 index / HEAD 计算 status / diff。
+- **不隔离运行环境**：端口、数据库、容器名、缓存目录、外部服务都需另行分配；工具链还要检查写死绝对路径的脚本、只读主目录配置的构建工具、扫描全目录的 IDE / 监听器、假设 `.git` 是目录的旧工具。
+- **适用清单**：人与 AI 同时工作、多 Agent 并行、长重构 / 迁移、主目录有未提交修改、同时试多个方案、高风险自动修复；不必：只读代码、单人单任务小改、目录干净且不并行、工具链不兼容、磁盘紧张。
+- **安全边界**：worktree 不是沙箱；需要允许路径、文件系统 / 容器沙箱、命令审批、网络与凭据控制、操作日志与 diff 审查，而不是仅靠 prompt。
+
 ## 与 Loop Engineering 的关系
 
 Addy Osmani 五件套中的 **Worktrees** 指的就是本命令：让并行 agent 的检出物理隔离（"One agent's edits literally can not touch the other one's checkout"）。maker/checker 分工时，checker 在独立 worktree 里读代码，maker 的未提交改动不会污染判断。详见 [[03.Engineering/Common_Area/AI/Loop-Engineering-Opencode-Research|Loop Engineering with opencode §7.2]]。
@@ -183,6 +199,7 @@ Addy Osmani 五件套中的 **Worktrees** 指的就是本命令：让并行 agen
 - [[98.Raw/2026-12-09-git-worktree-概念与应用|会话原始答复（2026-12-09）]]
 - [[98.Raw/2026-12-16-git-worktree-自动化隔离|会话原始答复（2026-12-16，自动化 / Agent 隔离）]]
 - [[98.Raw/2026-12-17-zhihu-git-worktree|知乎专栏《重新认识10年未被重视的Git原生功能：Git Worktree》（misterz，2026-12-17 抓取）]]
+- [[98.Raw/2026-12-17-zhihu-git-worktree-ai-coding|知乎专栏《多AI一起写代码就乱？Git Worktree才是 AI Coding 的正确打开方式》（koala，2026-12-17 抓取）]]
 
 ## 相关笔记
 
