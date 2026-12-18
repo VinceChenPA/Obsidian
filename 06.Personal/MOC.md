@@ -3,7 +3,7 @@ tags:
   - type/note
   - MOC
 created: 2026-05-04
-updated: 2026-12-17
+updated: 2026-12-18
 status: active
 source:
 ---
@@ -13,7 +13,8 @@ source:
 - [[06.Personal/发展方向|发展方向（AI + 量化）]]
 - [[06.Personal/量化/QMT|QMT 量化交易]]
 - [[06.Personal/量化/量化金融数据库选型-可行性研究|量化金融数据库选型（可行性研究）]] — 研究层 DuckDB+Parquet / 实盘层 PostgreSQL+TimescaleDB；安装复杂度与迁移坑点
-- [[06.Personal/量化/量化系统设计原则-可互换迁移与一致性|量化系统设计原则：可互换迁移与一致性]] — 可互换迁移、一致性优先；本工作区仅研究
+- [[06.Personal/量化/量化系统设计原则-可互换迁移与一致性|量化系统设计原则：可互换迁移与一致性]] — 可互换迁移、一致性优先；2026-12-18 起应用于 quant_trading A 股 Schema 设计
+- [[06.Personal/量化/量化研究层数据库Schema设计|量化研究层数据库 Schema 设计（A 股 V1）]] — Parquet 真相源 + DuckDB 视图；9 个 A 股数据集、追加式修订/PIT、来源优先级、复权语义与上海机场验证
 - [[06.Personal/亲子教育理念|亲子教育理念]]
 - [[06.Personal/人生回报率最高的12个习惯|人生回报率最高的12个习惯]]
 - [[06.Personal/延长周末大法|延长周末大法]]

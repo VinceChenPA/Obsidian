@@ -2,7 +2,7 @@
 tags:
   - type/note
 created: 2026-09-03
-updated: 2026-10-09
+updated: 2026-12-18
 status: done
 source:
 ---
@@ -61,6 +61,14 @@ openspec validate <change> && openspec archive
 
 1. **code-review 的 Spec 轴按序找规范**：commit issue 引用 → 用户路径 → docs/specs/.scratch。OpenSpec 下通常找不到 issue 引用，需**显式传 `openspec/changes/<name>/specs/` 路径**。
 2. **to-spec 需已配置 tracker**（缺 `docs/agents/issue-tracker.md` 时先跑 setup）；单人本地项目用"本地文件"模式 `.scratch/` 最省事，GitHub issues 留给真人协作场景。
+
+## 实跑案例：quant_trading 量化数据库（2026-12-18）
+
+- 实际路径：**`grilling`（3 轮 frontier 问答，全部决策经用户确认）→ 实现并验证 → OpenSpec 主 spec 集成**；无独立 `grill-with-docs` 命令时直接用 `grilling` skill + 项目文档。
+- 项目已有实现时，可直接写/维护 `openspec/specs/<capability>/spec.md`（`## Purpose` + `## Requirements` + `### Requirement:` + `#### Scenario:`），通过 `openspec validate --specs --strict`，不必强行走 change/archive。
+- 坑：刚 `openspec init` 的 `openspec/` 若为未跟踪文件，会阻止 `git merge --ff-only`；确认内容一致后清理未跟踪副本再合并。
+- 规则固化：在项目 `AGENTS.md` 明确「设计类任务先 grilling 多轮质询，确认后纳入 OpenSpec；三者冲突先与用户确认」。
+- 案例详情：[[06.Personal/量化/量化研究层数据库Schema设计|量化研究层数据库 Schema 设计（A 股 V1）]]
 
 ## 分层记忆模型
 
