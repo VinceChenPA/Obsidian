@@ -2,7 +2,7 @@
 tags:
   - type/note
 created: 2026-09-02
-updated: 2026-11-25
+updated: 2026-12-18
 status: done
 source:
 ---
@@ -52,6 +52,7 @@ V2 把系统上下文（AGENTS.md、全局规则、`instructions`）建模为**�
 - **AGENTS.md = 行为指南（怎么做）**：给 AI 的操作指令，记录项目目的、命令、偏好、坑；每次会话自动加载。
 - **CONTEXT.md = 领域知识库（说什么）**：术语表/统一语言/实体关系/歧义裁定/ADR，由 grill-with-docs / domain-modeling 技能维护，人类与 AI 共用，保证讨论用词一致。
 - 一句话：**AGENTS.md 告诉 AI 怎么干活，CONTEXT.md 告诉所有人话该怎么说**。
+- **2026-12-18 注**：Matt Pocock skills 自 v1.3.0 起把其领域词典文件更名为 **`GLOSSARY.md`**（多上下文用 `GLOSSARY-MAP.md`，旧 `CONTEXT.md`/`CONTEXT-MAP.md` 可由 setup `git mv`）；这与本页所说 opencode 已 deprecated 的 `CONTEXT.md` 规则回退是两回事，别混淆。
 
 ## 三、opencode 加载顺序机制（多 repo / 嵌套工作区）
 

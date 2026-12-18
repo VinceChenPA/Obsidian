@@ -5,7 +5,7 @@ tags:
   - DeepSeek-Harness
   - Agent-编排
 created: 2026-09-06
-updated: 2026-12-09
+updated: 2026-12-18
 status: done
 source: 98.Raw/2026-09-06-deepseek-harness-best-practices.meta.md
 ---
@@ -54,7 +54,7 @@ DSH 的核心价值 = 上下文隔离（subagent）+ 并行 fan-out（workflow�
 ## 四、黄金流程（feature 开发可直接复用）
 
 1. Plan mode 写实现计划（含验收标准）→ 人批准
-2. 按 `tdd` 先写失败测试 → 实现 → 重构，让 agent 自己跑测试
+2. 按 `tdd` 先写失败测试 → 实现（红→绿；重构归 `code-review`，不在 tdd 循环内），让 agent 自己跑测试
 3. 小步提交，git 记录清晰
 4. 完成后用 `code-review`（对比基线 commit）自查
 5. 并行调研的依赖项丢给后台 subagent，主流程不等它

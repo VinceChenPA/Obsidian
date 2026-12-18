@@ -7,7 +7,7 @@ tags:
   - harness
   - 规则文件
 created: 2026-10-09
-updated: 2026-12-06
+updated: 2026-12-18
 status: done
 source:
   - https://code.claude.com/docs/en/memory
@@ -42,7 +42,7 @@ Claude Code 是 Anthropic 官方的**终端编码 agent（CLI harness）**。本
 
 - 它是 AI 编程工具"第三代（Agent 自主循环）"三件套之一，与 Codex、opencode 并列——第一代是自动补全（Copilot 早期），第二代是对话式（ChatGPT）（[[03.Engineering/Common_Area/AI/Loop-Engineering|Loop Engineering]]）。
 - 它是本库多篇笔记的**默认对照组**：opencode 的缺口矩阵以它做基准（[[03.Engineering/Common_Area/AI/Loop-Engineering-Opencode-Research|Loop Engineering with opencode]] §6），OpenCode v2 架构深读以它做"假设形状"的对照（§「对照 Claude Code：两种'假设'的形状」）。
-- 它同时是一个**产品/生态节点**：Matt Pocock 的 skills 以它的官方插件为主要分发方式（`claude plugins install mattpocock-skills`，托管只读、自动更新），本机 `~/.claude/skills/` 与 `~/.agents/skills/` 因此保持同步（[[03.Engineering/Common_Area/AI/matt-pocock-skills|Matt Pocock Skills]]、[[03.Engineering/Common_Area/AI/matt-pocock-skills-installation-notes|安装记录]]）。
+- 它同时是一个**产品/生态节点**：Matt Pocock 的 skills 以它的官方插件为主要分发方式（2026-12-18 上游 README 命令：`claude plugin install mattpocock-skills@claude-plugins-official`，托管只读、自动更新；旧记录 `claude plugins install mattpocock-skills` 已被取代）。注：2026-09-06 Windows 主机记录 `~/.claude/skills/` 与 `~/.agents/skills/` 同步；Linux 个人主机 `vince` 2026-12-18 实测仅有 `~/.agents/skills/`（39 项 Matt skills），`~/.claude/skills/` 不存在（[[03.Engineering/Common_Area/AI/matt-pocock-skills|Matt Pocock Skills]]、[[03.Engineering/Common_Area/AI/matt-pocock-skills-installation-notes|安装记录]]）。
 
 ## 代码构成：约 1.6% 是 AI 决策逻辑（2026-03 源图泄露事件，社区估算）
 
@@ -94,7 +94,7 @@ Claude Code 是 Anthropic 官方的**终端编码 agent（CLI harness）**。本
 - **skills 是 Agent Skills 开放标准**（`SKILL.md` + frontmatter），Claude Code 在其上扩展了调用控制（`disable-model-invocation`）、子代理执行（`context: fork` + `agent:`）、动态上下文注入（`` !`cmd` ``）等；**旧的 `.claude/commands/*.md` 自定义命令已并入 skills**，`.claude/skills/deploy/SKILL.md` 与 `.claude/commands/deploy.md` 都产生 `/deploy`。
 - **子代理**：自定义 subagent 放 **`.claude/agents/`**（个人级为 `~/.claude/agents/`），以 frontmatter + markdown body 定义——这正是本库 Loop 研究引用的"`.claude/agents/`、agent teams"（[[03.Engineering/Common_Area/AI/Loop-Engineering-Opencode-Research|Loop Engineering with opencode]] §1.3 对照表）。
 - **`.agents/skills/` 的共享约定**：本库安装记录与技能方法论笔记把 `~/.agents/skills/`（机器级）与项目内 `.agents/skills/` 当作**opencode + Claude Code 共享**的技能目录，并把 `.claude/skills/` 标为"Claude Code 专属覆盖"（[[03.Engineering/Common_Area/AI/matt-pocock-skills-installation-notes|安装记录]]；[[03.Engineering/Common_Area/AI/matt-pocock-skills|Matt Pocock Skills]] 的"各目录职责"表）。**注**：本次抓取的官方 memory / worktrees / skills 文档中未见 `.agents/skills/` 作为 Claude Code 的读取路径，故这条仅作为本库实践记录保留，不作为官方事实（待核实）。
-- 本机现状：`~/.agents/skills/` 与 `~/.claude/skills/` 同步装了 Matt Pocock skills v1.2.3 的 **19 项**仓库技能（另 `find-skills` 为仓库外技能，合计 20）；`~/.config/opencode/skills/` 是 opencode 侧的**子集**（grill 族 + tdd/implement/to-spec/to-tickets/code-review/domain-modeling/teach）。
+- **本机现状（按机器/日期分列）**：2026-09-06 Windows 主机快照为 `~/.agents/skills/` 与 `~/.claude/skills/` 同步装 Matt Pocock skills v1.2.3 **19 项**（另 `find-skills` 仓库外技能，合计 20），`~/.config/opencode/skills/` 为子集；**Linux 个人主机 `vince` 2026-12-18 实测**：`~/.agents/skills/` 有 39 项 Matt skills（27 正式 + 3 misc + 9 in-progress，对应上游 main `349eb10`），`~/.claude/skills/` 与 `~/.config/opencode/skills/` 不存在。详见 [[03.Engineering/Common_Area/AI/matt-pocock-skills-installation-notes|安装记录]]。
 
 ## 本库笔记实际引用过的命令与原语
 

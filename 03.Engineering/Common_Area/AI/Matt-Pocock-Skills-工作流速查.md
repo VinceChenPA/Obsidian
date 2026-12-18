@@ -5,7 +5,7 @@ tags:
   - Matt-Pocock
   - Skills
 created: 2026-12-08
-updated: 2026-12-10
+updated: 2026-12-18
 status: done
 source: 98.Raw/2026-11-30-matt-pocock-skills-workflow-guide.md
 ---
@@ -14,6 +14,7 @@ source: 98.Raw/2026-11-30-matt-pocock-skills-workflow-guide.md
 > 来源：微信公众号「AI时代的呐喊与彷徨」《Matt Pocock Skills 工作流指南》（2026-11-30，图片版）。本文是**提纯版**：把 8 张图压成决策表与判断点，去掉版式与装饰；原文转写与全部卡片文字见 [`98.Raw/2026-11-30-matt-pocock-skills-workflow-guide.md`](../../../98.Raw/2026-11-30-matt-pocock-skills-workflow-guide.md)，原图见 [图 01–08](#原图)。
 > 定位：这是**路由层**（什么情况用哪个技能、下一步去哪），技能本身的语义与版本沿革见 [[03.Engineering/Common_Area/AI/matt-pocock-skills|Matt Pocock Skills — AI 编码方法论]] 与 [[03.Engineering/Common_Area/AI/Matt-Pocock-AI-工作流详解|AI 工作流详解]]。
 > **版本提示（2026-12-10）**：本篇基于 2026-11-30 的 v1.2.3 八图；「会走的月亮井」2026-11-24 另发 **v1.3.2 单张速查图**，见 [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-日常速查图（v1.3.2）|日常速查图（v1.3.2）]]——卡点表扩到 10 项、主线补 `pr` 可选收尾，与本文无结论冲突。
+> **2026-12-18 上游复核（main `349eb10`，正式版 v1.3.2）**：正式插件仍为 27 项；本文 §八 的 `retro`/`implement-spec`/`pr` 与 `GLOSSARY.md` 更名均属实。补充：v1.3.0 移除了 `resolving-merge-conflicts`（无替代，本页未列）；`pr` 是 **model-invoked**；多上下文仓库用 `GLOSSARY-MAP.md` 指向各 `GLOSSARY.md`；上游 `ask-matt` 主线把 `pr` 排在 `code-review` 后、`retro` 前（仅需 PR 时），本页保留原图集顺序。
 > 相关笔记：[[03.Engineering/Common_Area/AI/AI Workflow 编排（grill-with-docs × OpenSpec × Matt ticket flow）|AI 工作流编排]]、[[03.Engineering/Common_Area/AI/Spec-Driven Development|Spec-Driven Development]]、[[03.Engineering/Common_Area/AI/Coding Agent Harness 工程约束体系|Coding Agent Harness 工程约束体系]]
 
 ## 一句话结论
@@ -46,6 +47,8 @@ source: 98.Raw/2026-11-30-matt-pocock-skills-workflow-guide.md
 3. **`grill-with-docs` 讨论需求**——产出 `GLOSSARY.md`（术语表）+ `docs/adr/`（决策记录）
 
 > 顺序不可换：没配置就跑 `to-spec`/`triage`，技能不知道任务写哪、标签叫什么。
+>
+> **2026-12-18 上游细节**：`setup-matt-pocock-skills` 现在不是固定三问——工单位置必问；标签只在已装 `triage` 时问（并在 GitHub/GitLab 创建缺失的映射标签）；文档布局单上下文默认落 `GLOSSARY.md` + `docs/adr/` 不问，仅发现多个 bounded context 才问 `GLOSSARY-MAP.md`。写入 `CLAUDE.md`（若存在）否则 `AGENTS.md`，两者都无才问用户。
 
 ## 三、从规格到第一版：两条实施路径
 
@@ -115,13 +118,13 @@ source: 98.Raw/2026-11-30-matt-pocock-skills-workflow-guide.md
 
 ## 八、与库内 v1.2.3 笔记的三处差异（重要）
 
-本图集（2026-11-30）比库内 [[03.Engineering/Common_Area/AI/matt-pocock-skills|Matt Pocock Skills]] 的 v1.2.3（2026-09-06）基线条目更新。已对本机上游镜像 `github_repos/skills`（2026-10-18 同步至 `49dd158`）核对，以下三项**在上游确实存在**，不是图作者自创：
+本图集（2026-11-30）比库内 [[03.Engineering/Common_Area/AI/matt-pocock-skills|Matt Pocock Skills]] 的 v1.2.3（2026-09-06）基线条目更新。已对本机上游镜像 `github_repos/skills`（2026-10-18 同步至 `49dd158`）核对，以下三项**在上游确实存在**，不是图作者自创（2026-12-18 再对上游 main `349eb10` 复核仍属实）：
 
 1. **新增 `retro`（开发复盘）**：回读会话日志，从导航指针、自动化检查、编码标准、AGENTS.md 瘦身、工具开销、无效指令、信息可达性六类找改进点；默认**把规则变成检查**（linter/CI 钩子），只有真正需要判断的部分才写进 `CODING_STANDARDS.md`。属 user-invoked（`disable-model-invocation: true`）。
 2. **新增 `implement-spec`**：与 `implement` 分工如上表——`implement` 一次一张单、`implement-spec` 一次整份规格并落**单一集成分支**。
 3. **新增 `pr`**：写 PR 正文的技能（credits 标注来自 Humanlayer 的 show-me），要求三件事：小图展示改动、前后对比证明有效、说明是否容易撤销。
 
-另一处术语变更：**`CONTEXT.md` 已被 `GLOSSARY.md` 取代**（上游 `domain-modeling` 现写 `GLOSSARY.md` + `GLOSSARY-FORMAT.md`）。旧笔记中「CONTEXT.md 是体系基石」的表述保留但已过时——含义不变，只是文件名改了。
+另一处术语变更：**`CONTEXT.md` 已被 `GLOSSARY.md` 取代**（上游 `domain-modeling` 现写 `GLOSSARY.md` + `GLOSSARY-FORMAT.md`；2026-12-18 复核补充 `GLOSSARY-MAP.md` 多上下文索引；v1.3.0 起全链路更名）。旧笔记中「CONTEXT.md 是体系基石」的表述保留但已过时——含义不变，只是文件名改了。
 
 ## 九、易错点
 

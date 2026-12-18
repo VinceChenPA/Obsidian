@@ -2,20 +2,33 @@
 tags:
   - type/note
 created: 2026-05-10
-updated: 2026-12-08
+updated: 2026-12-18
 status: done
 source:
 ---
 # Matt Pocock Skills · AI 编码代理方法论
 
-**来源**: [mattpocock/skills](https://github.com/mattpocock/skills) （2026-09-06 核对至 **v1.2.3**）
+**来源**: [mattpocock/skills](https://github.com/mattpocock/skills) （2026-09-06 核对至 **v1.2.3**；2026-12-18 复核至正式版 **v1.3.2** + main `349eb10`）
 **设计目标**: 给 Claude Code / Codex / 其他终端编码代理使用的斜杠命令集，解决 AI 编码中的常见失败模式。
-**分发方式**: Claude Code 官方插件（`claude plugins install mattpocock-skills`，托管只读、自动更新）或 skills.sh 复制可编辑文件（`npx skills@latest add mattpocock/skills`，支持 Codex 等，含 `agents/openai.yaml` Codex 元数据）。
+**分发方式**: Claude Code 官方插件（`claude plugin install mattpocock-skills@claude-plugins-official`，托管只读、自动更新）；另有 Codex / GitHub Copilot 原生插件；skills.sh 复制可编辑文件（`npx skills@latest add mattpocock/skills -a <agent>`，支持 opencode 等其他代理，含 `agents/openai.yaml` Codex 元数据）。v1.2 记录的 `claude plugins install mattpocock-skills` 与「Codex 插件 deferred」已被上游 README 更新。
 **核心理念**: 小而精、可组合、基于软件工程经典原理（DDD、TDD、Pragmatic Programmer）。
 **技能分类轴**: **User-invoked**（只能人敲，负责编排）/ **Model-invoked**（模型可自动调用，承载可复用纪律）；按目录分桶 `engineering/`、`productivity/`（随插件发布）+ `misc/`、`in-progress/`（beta 不发布）、`deprecated/`（空）。
 
-> [!warning] 版本注记（2026-12-08 补）
-> 本文按 **v1.2.3（2026-09-06）** 整理，之后上游又有变化（已对本机镜像 `49dd158` 核对）：`engineering/` 新增 **`retro`（开发复盘）**、**`implement-spec`（一次实施整份规格，落集成分支）**、**`pr`（写 PR 正文）**；`domain-modeling` 的 `CONTEXT.md` 已更名 **`GLOSSARY.md`**（本文下方「CONTEXT.md 是体系基石」的表述保留但文件名已过时）。路由与差异对照见 [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-工作流速查|Matt Pocock Skills 工作流速查]]。
+> [!warning] 版本注记（2026-12-18 复核：上游 main `349eb10`，最近正式版 **v1.3.2** [2026-10-29]）
+> 本文正文按 **v1.2.3（2026-09-06）** 整理并保留作历史基线，以下为当前上游口径：
+> - **正式插件 27 项**（engineering 20 + productivity 7）：新增 **`retro`（开发复盘）**、**`implement-spec`（一次实施整份规格，落集成分支）**（均为 user-invoked）与 **`pr`（写 PR 正文，model-invoked）**。
+> - **v1.3.0 移除 `resolving-merge-conflicts`**（无替代技能；正文旧表仍列为 v1.2.3 历史条目）。
+> - **v1.3.0 将 `CONTEXT.md` / `CONTEXT-MAP.md` 更名 `GLOSSARY.md` / `GLOSSARY-MAP.md`**；`setup-matt-pocock-skills` 会提议 `git mv` 旧文件。正文所有 `CONTEXT.md` 均按此更名理解。
+> - 其他桶（main）：`misc/` 3 项（`setup-pre-commit` 于 2026-12-14 移除）；`in-progress/` 9 项（新增 `software-factory`、`perfect-docs`；`chief-of-staff` 于 2026-12-15 更名 `ea`）；`deprecated/` 仍空。
+> - 安装：Claude Code 命令改为 `claude plugin install mattpocock-skills@claude-plugins-official`；Codex / GitHub Copilot 已有原生插件；Gemini CLI 用 `gemini skills install <repo> --path skills/engineering|productivity`；其余代理用 `npx skills@latest add mattpocock/skills -a <agent>`。上游仓库根指令文件现为 `AGENTS.md`（main 2026-12-11 起不再保留 `CLAUDE.md` symlink）。
+> 路由与差异对照见 [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-工作流速查|Matt Pocock Skills 工作流速查]] 与 [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-日常速查图（v1.3.2）|日常速查图（v1.3.2）]]。
+
+### 当前 27 项速查（v1.3.2，2026-12-18 核对）
+
+| 桶 | User-invoked | Model-invoked |
+|---|---|---|
+| `engineering/` | ask-matt、grill-with-docs、triage、improve-codebase-architecture、setup-matt-pocock-skills、to-spec、to-tickets、implement、implement-spec、wayfinder、retro（11） | prototype、diagnosing-bugs、research、tdd、domain-modeling、codebase-design、code-review、pr、wizard（9） |
+| `productivity/` | grill-me、handoff、teach、to-questionnaire、wait-what（5） | grilling、writing-for-agents（2） |
 
 ---
 
@@ -94,8 +107,8 @@ source:
 
 ### 其他桶（不随插件发布）
 
-- **misc/**：`git-guardrails-claude-code`（防误操作提交）、`migrate-to-shoehorn`（迁移类型断言）、`scaffold-exercises`、`setup-pre-commit`
-- **in-progress/**（beta）：`claude-handoff`、`loop-me`、`setup-ts-deep-modules`、`writing-beats`、`writing-fragments`、`writing-shape`
+- **misc/**（当前 3 项）：`git-guardrails-claude-code`（防误操作提交）、`migrate-to-shoehorn`（迁移类型断言）、`scaffold-exercises`；`setup-pre-commit` 已于 main 2026-12-14 移除（v1.2.3 时尚在）
+- **in-progress/**（beta，当前 9 项）：`claude-handoff`、`ea`（原名 `chief-of-staff`，2026-12-15 更名）、`loop-me`、`perfect-docs`、`setup-ts-deep-modules`、`software-factory`、`writing-beats`、`writing-fragments`、`writing-shape`
 - **deprecated/**：空
 
 ### 历史更名速查（读旧文用）
@@ -110,9 +123,11 @@ source:
 
 ## 核心文件体系
 
-### CONTEXT.md — 领域语言词典
+### CONTEXT.md（v1.3.0 起更名 GLOSSARY.md）— 领域语言词典
 
-项目根目录下的 `CONTEXT.md` 是整个 skill 体系的**基石**。它定义项目中的业务术语标准名称，让代理用最少的词表达最精确的含义。
+> 2026-12-18 复核：当前文件名是 **`GLOSSARY.md`**；多上下文仓库在根目录放 **`GLOSSARY-MAP.md`**，指向各上下文的 `GLOSSARY.md`（`domain-modeling` / `setup-matt-pocock-skills` 现文）。以下旧表述按旧名保留。
+
+项目根目录下的 `CONTEXT.md`（现 `GLOSSARY.md`）是整个 skill 体系的**基石**。它定义项目中的业务术语标准名称，让代理用最少的词表达最精确的含义。
 
 示例对比：
 - **没有 CONTEXT.md**: "There's a problem when a lesson inside a section of a course is made 'real'"
@@ -367,22 +382,32 @@ project-root/
 
 ---
 
-## 快速开始
+## 快速开始（2026-12-18 核对上游 README）
 
 ```bash
-# Claude Code 用户（官方插件，托管只读、自动更新）
-claude plugins install mattpocock-skills
-# 或 /plugin install mattpocock-skills
+# Claude Code（官方插件，托管只读、自动更新）
+claude plugin install mattpocock-skills@claude-plugins-official
+# 或会话内 /plugin install mattpocock-skills
 
-# Codex / 其他代理 / 想自己改文件（复制可编辑版本）
-npx skills@latest add mattpocock/skills
+# Codex（原生插件，启动时自动更新）
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
+
+# GitHub Copilot（CLI / VS Code）
+copilot plugin marketplace add mattpocock/skills
+copilot plugin install mattpocock-skills@mattpocock
+
+# 其他代理 / 想自己改文件（复制可编辑版本，-a 指定代理如 opencode）
+npx skills@latest add mattpocock/skills -a <agent>
 # 选择需要的 skill（务必含 setup-matt-pocock-skills）→ 运行 /setup-matt-pocock-skills 初始化
 
-# 只装单个 skill
-npx skills add mattpocock/skills --skill=grill-me -y -g
+# 只装单个 skill（上游 in-progress README 写法）
+npx skills@latest add mattpocock/skills --skill=grill-me
+
+# 旧记录（v1.2）：claude plugins install mattpocock-skills 已被上方新命令取代
 
 # opencode + Copilot Agent Mode + Claude Code 三环境用户
-# 1. 创建 CONTEXT.md（最重要）
+# 1. 创建 GLOSSARY.md（原 CONTEXT.md，最重要）
 # 2. 在 .agents/skills/ 创建 SKILL.md（opencode + Claude Code 原生加载）
 # 3. 在 CLAUDE.md 写入同等的自然语言技能定义（Copilot 读取）
 # 4. 可选：.github/copilot-instructions.md 微调 Copilot 行为

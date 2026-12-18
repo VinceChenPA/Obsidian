@@ -12,6 +12,7 @@ source:
 
 > 主题：把 Matt Pocock 的 grill-with-docs / to-spec / to-tickets / implement / code-review 技能与 OpenSpec 规范驱动开发串联成一条完整交付管道。
 > 一句话：**grill 负责想、OpenSpec 负责存、to-tickets 负责拆、implement 负责做、code-review 负责查**——按顺序串联，谁强谁上，内容不重复。
+> **2026-12-18 同步**：Matt 上游 v1.3.0 起领域词汇文件由 `CONTEXT.md` 更名 **`GLOSSARY.md`**（多上下文用 `GLOSSARY-MAP.md`），本页已同步改名；Matt 流程与技能口径以 2026-12-18 复核后的 [[03.Engineering/Common_Area/AI/Matt-Pocock-AI-工作流详解|Matt Pocock AI 工作流详解]] 为准（正式插件 27 项，主线收尾可加 `pr`/`retro`）。
 
 ## 为什么能配合
 
@@ -21,7 +22,7 @@ Matt 流（to-spec → to-tickets → implement → code-review）与 OpenSpec �
 
 | 阶段 | 主力工具 | 理由 |
 |---|---|---|
-| 1. 决策锻造 | grill-with-docs | 唯一需要"人拍板"的地方；产出 CONTEXT.md + ADR |
+| 1. 决策锻造 | grill-with-docs | 唯一需要"人拍板"的地方；产出 GLOSSARY.md + ADR |
 | 2. 规范起草 | to-spec | 产出含 User Stories / seams / Testing Decisions，正是 OpenSpec proposal 的短板 |
 | 3. 规范落盘 | OpenSpec change | 转录 to-spec 草案为 proposal/delta spec；Requirement/Scenario 结构可验收 |
 | 4. 任务拆分 | to-tickets | tracer-bullet 垂直切片 + blocker 图 + 单上下文窗口尺寸，强于 OpenSpec 扁平 tasks.md |
@@ -34,7 +35,7 @@ Matt 流（to-spec → to-tickets → implement → code-review）与 OpenSpec �
 - **规范只落一处盘**：to-spec 产物是"起草输出"，转录进 `openspec/changes/<name>/` 后即 OpenSpec 为准；tracker issue 只放链接不放内容。
 - to-spec 说 "Do NOT interview"、grill-with-docs 说 "interview relentlessly"——正好前后衔接：盘问只发生在 grill 阶段，to-spec 合成时信息已齐。
 - OpenSpec 自动生成的 `tasks.md` 可忽略，以 to-tickets 的 ticket 为准；implement 逐 ticket 跑。
-- 中途发现新决策 → 轻量补盘问，追加 ADR / 更新 CONTEXT.md，再 `/opsx:sync` 对齐。
+- 中途发现新决策 → 轻量补盘问，追加 ADR / 更新 GLOSSARY.md，再 `/opsx:sync` 对齐。
 
 ## 命令顺序
 
@@ -44,9 +45,9 @@ npm install -g @fission-ai/openspec@latest && cd your-project && openspec init
 # tracker 按需：/setup-matt-pocock-skills（选本地文件模式可零依赖）
 
 # 对话内
-① grill-with-docs：想法是「<一句话>」     # 逐问回答 → CONTEXT.md + docs/adr/
+① grill-with-docs：想法是「<一句话>」     # 逐问回答 → GLOSSARY.md + docs/adr/
 ② to-spec（不盘问，只综合当前对话+代码库） # 产出 spec 草案
-③ AI：转录为 openspec change，术语对齐 CONTEXT.md、design.md 引用 ADR
+③ AI：转录为 openspec change，术语对齐 GLOSSARY.md、design.md 引用 ADR
 ④ to-tickets：增量 spec 拆垂直切片，确认粒度后发布
    （本地 .scratch/ 或 GitHub）
 ⑤ implement：逐 frontier ticket 执行（tdd → typecheck → 全量测试）
@@ -76,7 +77,7 @@ openspec validate <change> && openspec archive
 |---|---|---|
 | SOP（本类文档） | 怎么做（流程顺序） | 流程规范 |
 | AGENTS.md | 听谁的（行为边界） | 行为规范 |
-| CONTEXT.md | 叫什么（术语共识） | 语言规范 |
+| GLOSSARY.md | 叫什么（术语共识） | 语言规范 |
 | ADR（docs/adr/） | 为什么（架构取舍） | 决策记录 |
 | OpenSpec specs/ | 系统行为是什么（delta 演进） | 活文档 |
 
@@ -94,12 +95,12 @@ openspec validate <change> && openspec archive
 ### Phase 1 · 决策锻造（唯一盘问点）
 输入：一句话想法
 动作：grill-with-docs 逐问作答直到共识
-产出：CONTEXT.md（术语）+ docs/adr/NNNN-*.md（决策）
+产出：GLOSSARY.md（术语）+ docs/adr/NNNN-*.md（决策）
 退出条件：用户确认"已达成共享理解"
 
 ### Phase 2 · 规范起草与落盘
 1. to-spec 综合草案（User Stories / seams / Testing Decisions）
-2. 转录为 openspec/changes/<slug>/：proposal.md ← 草案主体（术语对齐 CONTEXT.md）；
+2. 转录为 openspec/changes/<slug>/：proposal.md ← 草案主体（术语对齐 GLOSSARY.md）；
    specs/*.md ← 增量 Requirement + Scenario（GIVEN-WHEN-THEN）；design.md 引用 ADR 编号
 3. tasks.md 删除或仅作速览（拆分权交给 to-tickets）
 
@@ -125,7 +126,7 @@ openspec validate <slug> && openspec archive
 
 ## 参考
 
-- 本地 Matt Pocock skills 仓库：`~/oc_ws/github_repos/skills`（旧,阿里云服务器）；2026-09-06 起本机镜像 `D:\Sources\skills`（v1.2.3 tag，skills/engineering/{to-spec,to-tickets,implement,code-review,grill-with-docs}）
+- 本地 Matt Pocock skills 仓库：`~/oc_ws/github_repos/skills`（旧,阿里云服务器）；2026-09-06 起 Windows 主机镜像 `D:\Sources\skills`（v1.2.3 tag，skills/engineering/{to-spec,to-tickets,implement,code-review,grill-with-docs}）；2026-12-18 复核上游 main `349eb10`（v1.3.2）
 - 技能安装位置：`~/.config/opencode/skills/` 为子集；`~/.agents/skills/` 已装 v1.2 全集（grill-with-docs 委托 grilling + domain-modeling）
 - [[03.Engineering/Common_Area/AI/matt-pocock-skills|Matt Pocock Skills]]
 - [[03.Engineering/Common_Area/AI/Spec-Driven Development|Spec-Driven Development (SDD)]]

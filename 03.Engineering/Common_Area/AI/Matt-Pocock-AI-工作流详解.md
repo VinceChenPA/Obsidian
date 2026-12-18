@@ -4,7 +4,7 @@ tags:
   - AI编码
   - Matt-Pocock
 created: 2026-09-03
-updated: 2026-12-08
+updated: 2026-12-18
 status: done
 source: https://www.aihero.dev/posts
 ---
@@ -12,6 +12,8 @@ source: https://www.aihero.dev/posts
 
 > 7 阶段宏观框架 + 核心 pipeline 命令顺序(v1.2.3)。记录于 2026-09-03,2026-09-06 按 skills 仓库 **v1.2.3** tag 复核。综合 Matt Pocock 2026-04 "AI Coding for Real Engineers" 研讨会、aihero.dev 官方文档、skills 仓库 release notes 整理。
 > 相关笔记: [[03.Engineering/Common_Area/AI/matt-pocock-skills|Matt Pocock Skills — AI 编码方法论]]、[[03.Engineering/Common_Area/AI/AI Workflow 编排（grill-with-docs × OpenSpec × Matt ticket flow）|AI 工作流编排]]、[[03.Engineering/Common_Area/AI/Spec-Driven Development|Spec-Driven Development]]
+
+> **2026-12-18 复核（上游 main `349eb10`，最近正式版 v1.3.2 / 2026-10-29）**：7 阶段框架与核心链条不变；当前正式插件 27 项。相对本页 v1.2.3 基线：v1.3.0 新增 `retro`、`implement-spec`（user-invoked）与 `pr`（model-invoked）；移除 `resolving-merge-conflicts`（无替代）；`CONTEXT.md` / `CONTEXT-MAP.md` 更名 `GLOSSARY.md` / `GLOSSARY-MAP.md`；当前上游主线把 `pr` 放在 `code-review` 后、`retro` 前（需要 PR 时）。安装命令、版本摘要与本地安装记录见下文对应节。
 
 ## 核心论点
 
@@ -44,13 +46,19 @@ source: https://www.aihero.dev/posts
 ### 1. 安装
 
 ```bash
-# Claude Code 用户(官方插件,托管只读、自动更新)——v1.2 起推荐
-claude plugins install mattpocock-skills
+# Claude Code 用户(官方插件,托管只读、自动更新)——2026-12-18 上游 README 命令
+claude plugin install mattpocock-skills@claude-plugins-official
 # 或 /plugin install mattpocock-skills
+# 旧记录(v1.2): claude plugins install mattpocock-skills 已被取代
 
-# Codex / 其他代理 / 想改文件(可编辑副本,v1.2 起带 Codex 元数据)
-npx skills@latest add mattpocock/skills            # 选择需要的 skill
-npx skills add mattpocock/skills --skill=grill-me -y -g   # 单个
+# Codex(原生插件,启动时自动更新)/ GitHub Copilot
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
+copilot plugin marketplace add mattpocock/skills
+copilot plugin install mattpocock-skills@mattpocock
+
+# 其他代理 / 想改文件(可编辑副本,带 Codex 元数据)
+npx skills@latest add mattpocock/skills -a <agent>   # 选择需要的 skill
 # 仓库级工程流配置(选本地文件模式可零依赖)
 /setup-matt-pocock-skills
 ```
@@ -58,7 +66,7 @@ npx skills add mattpocock/skills --skill=grill-me -y -g   # 单个
 ### 2. 标准流程(一个会话能装下的小功能,现名 v1.2.3)
 
 ```
-① /grill-with-docs   有代码库:访谈 + 建领域模型(CONTEXT.md)+ ADR(推荐默认)
+① /grill-with-docs   有代码库:访谈 + 建领域模型(GLOSSARY.md,原 CONTEXT.md)+ ADR(推荐默认)
    或 /grill-me       无代码库 / 非编码事项:纯访谈,零文件,stateless
 ② /to-spec           把访谈会话直接合成规范(原 to-prd,改名统一叫 spec)
 ③ /to-tickets        把 spec 切成曳光弹垂直切片 ticket,带阻塞边(原 to-issues/to-plan)
@@ -66,8 +74,9 @@ npx skills add mattpocock/skills --skill=grill-me -y -g   # 单个
 ⑤ /code-review       全新上下文 + 更强模型审查 diff(Standards + Spec 双轴)
 ```
 
-- user-invoked(只能手动):grill-with-docs / grill-me / to-spec / to-tickets / implement / wayfinder / triage / improve-codebase-architecture / ask-matt / setup-matt-pocock-skills
-- model-invoked(模型可自动取用):grilling / tdd / diagnosing-bugs / code-review / codebase-design / domain-modeling / research / prototype / resolving-merge-conflicts / wizard
+- user-invoked(只能手动):grill-with-docs / grill-me / to-spec / to-tickets / implement / implement-spec / retro / wayfinder / triage / improve-codebase-architecture / ask-matt / setup-matt-pocock-skills
+- model-invoked(模型可自动取用):grilling / tdd / diagnosing-bugs / code-review / codebase-design / domain-modeling / research / prototype / pr / wizard（`resolving-merge-conflicts` 已于 v1.3.0 移除，无替代）
+- 需要对外交付 PR 时用 model-invoked 的 `pr` 写正文，最后用 user-invoked 的 `retro` 复盘环境；顺序见上游 `ask-matt`：`... code-review → pr → retro`。
 
 ### 3. 超大任务(装不进一个 agent session,路线不明)
 
@@ -86,19 +95,19 @@ npx skills add mattpocock/skills --skill=grill-me -y -g   # 单个
 - 产出共享理解(shared design concept)。**不要 /clear**,同一会话直接 /to-spec。
 - 盘问不出答案的问题(如"UI 长什么样")→ 转 /prototype 做出一次性版本再答。
 - 模型选择:grilling 最吃模型理解力,用最好的;实现环节容忍便宜模型。
-- 家族:grill-me(stateless 前门)、grill-with-docs(读代码库,写 CONTEXT.md+ADR)、grilling(model-invoked 原语)、wayfinder(巨型任务)、triage(issue 积压盘问)。
+- 家族:grill-me(stateless 前门)、grill-with-docs(读代码库,写 GLOSSARY.md[原 CONTEXT.md]+ADR)、grilling(model-invoked 原语)、wayfinder(巨型任务)、triage(issue 积压盘问)。
 
 **② 写 spec** — 终点文档:问题、方案、用户故事、实现决策、测试决策、out-of-scope。产出后不反复打磨文档,靠"信任 agent 摘要 + 盯模块划分是否贴合现有代码库"。
 
 **③ 拆 tickets** — 垂直切片,每 ticket 声明阻塞边与验收标准、测试要求、HITL/AFK 分类;DAG 化才能多 agent 并行。v1.2 本地 tracker 为**每 ticket 一个文件** `.scratch/<feature>/issues/<NN>-<slug>.md`(非合并 tickets.md),spec 文件名统一为 `spec.md`(非 PRD.md)。
 
-**④ 实现** — TDD 红-绿-重构:先写失败测试,防止 agent 事后写出"附和已实现代码"的假测试。执行形态:
+**④ 实现** — TDD 是红→绿循环(先写失败测试,防止 agent 事后写出"附和已实现代码"的假测试);重构归 `code-review`。注:上游 `tdd` skill 的 description 仍保留 "red-green-refactor" 作为触发词,但 v1.1 起 loop 中不再有重构阶段。执行形态:
 - 人工逐 ticket 执行;或 Ralph loop(bash 循环:给 agent 本地 ticket 文件 + 近期 commit + 实现提示词);或 AFK agent(Docker 沙箱,先单次迭代观察调提示词再信任长跑)。
 - 实现提示词约定:任务选择优先级、探索仓库、TDD、跑反馈循环(类型检查/测试);错误信息与测试失败必须自动回传。
 
 **⑤ 审查** — 关键原则:**全新上下文**(自己的聪明区)里审查,而非实现会话耗尽后;审查模型 ≥ 实现模型(Pocock 实践:Sonnet 实现 / Opus 审查)。v1.2 code-review 为**双轴并行子代理**:Standards 轴(仓库标准 + Fowler smell 基线)与 Spec 轴(对照 origin issue/spec)各跑一个子代理互不污染;refactor 环节归 review,不复存在 tdd 阶段。自动化可以,但人类负责 QA 与架构判断。
 
-**其他常用技能**:/research(子 agent 外部调研,不占主上下文)、/prototype(单 HTML 主源,保留于 prototype/<name> 分支)、/handoff(窄用途:跨 harness/目录/同事的会话交接)、/triage(杂务整理成 ticket)、/improve-codebase-architecture(找浅模块→深模块重构)、/ask-matt(路由:不知用哪个就问)、/domain-modeling(统一语言维护)、/codebase-design(深模块设计词汇)、/resolving-merge-conflicts(冲突按意图逐 hunk 解)、/wizard(人类才能做的步骤→交互脚本)、/to-questionnaire(决策→问卷)、/wait-what(没听懂时的纠正词)。
+**其他常用技能**:/research(子 agent 外部调研,不占主上下文)、/prototype(单 HTML 主源,保留于 prototype/<name> 分支)、/handoff(窄用途:跨 harness/目录/同事的会话交接)、/triage(杂务整理成 ticket)、/improve-codebase-architecture(找浅模块→深模块重构)、/ask-matt(路由:不知用哪个就问)、/domain-modeling(统一语言维护)、/codebase-design(深模块设计词汇)、/resolving-merge-conflicts(v1.3.0 已移除,无替代;历史上冲突按意图逐 hunk 解)、/wizard(人类才能做的步骤→交互脚本)、/to-questionnaire(决策→问卷)、/wait-what(没听懂时的纠正词)、/retro(会话复盘→环境改进)、/pr(写 PR 正文)。
 
 ## 五、版本变更摘要(v1.0 → v1.1 → v1.2.3)
 
@@ -127,13 +136,19 @@ npx skills add mattpocock/skills --skill=grill-me -y -g   # 单个
 - `improve-codebase-architecture` 探索步加 YAGNI 过滤(按近期 commit 偏向活跃路径)。
 - v1.2.3(2026-09-06):`diagnosing-bugs` 加 secret 脱敏(Redact section);code-review/codebase-design/improve-codebase-architecture 去掉子代理分派的 Claude 专属名词(Codex 可跟);wizard 去掉时间估算。
 
-**v1.2.3 之后(2026-12-08 据本机镜像 `49dd158` 补)**：`engineering/` 新增 `retro`(会话复盘→环境改进,默认把规则做成检查)、`implement-spec`(整份 spec 落单一集成分支)与 `pr`(PR 正文三要求);`CONTEXT.md` 更名为 `GLOSSARY.md`。路由层梳理见 [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-工作流速查|Matt Pocock Skills 工作流速查]]。
+**v1.3.0（2026-10-04）**：
+- `retro`（会话复盘→环境改进；默认把机械规则做成检查，判断类写 `CODING_STANDARDS.md`）、`implement-spec`（整份 spec 按任务图+并行子代理落单一集成分支）、`pr`（PR 正文三段：Summary / Evidence / Merge Danger）毕业进 `engineering/`；`retro`/`implement-spec` 为 user-invoked，`pr` 为 model-invoked。
+- 移除 `resolving-merge-conflicts`（无替代）。
+- `CONTEXT.md` / `CONTEXT-MAP.md` 全链路更名 `GLOSSARY.md` / `GLOSSARY-MAP.md`；`setup-matt-pocock-skills` 提供旧文件 `git mv`。
 
-## 六、本地已安装情况(本机 opencode 侧,2026-09-06 核对 v1.2.3)
+**v1.3.1（2026-10-04）/ v1.3.2（2026-10-29）**：`ask-matt` 纠正 `diagnosing-bugs` 后废弃的交接；`v1.3.2` 重点修正 `ask-matt` 推荐前先读 SKILL.md、`code-review` 在前台并行跑双轴并纳入仓库 standards 文档、`diagnosing-bugs` 校验 forced mutation、`setup-matt-pocock-skills` 补齐缺失标签/远端/模板与 `GLOSSARY` 迁移、`grilling` 推荐答案措辞、`handoff` 临时目录、`tdd` 每个 seam 说明捕获/漏掉什么、`to-tickets` 子 issue 等。
 
-- `~/.agents/skills/` 已装仓库技能 **19 项**(另含 `find-skills` 本仓库外技能,共 20):grill 族 grill-me / grilling / grill-with-docs、工程流 to-spec / to-tickets / implement / triage / wayfinder / improve-codebase-architecture、审查与建模 code-review / codebase-design / domain-modeling / diagnosing-bugs / prototype / research、执行 tdd / handoff / teach / to-questionnaire。
-- `~/.config/opencode/skills/` 为其中子集(grill 族 + tdd/implement/to-spec/to-tickets/code-review/domain-modeling/teach),`~/.claude/skills/` 与 `.agents` 同步。
-- 即 v1.1 时"缺下游"的状况已不存在,本机已覆盖完整 pipeline。仓库级工程流:`.agents/skills/`(与全局路径并存)。上游源码镜像:`D:\Sources\skills`(对应 v1.2.3 tag),安装与来源记录见 [[03.Engineering/Common_Area/AI/matt-pocock-skills-installation-notes|安装记录]]。
+**v1.3.2 之后 main（截至 2026-12-18，`349eb10`，未发新版）**：`setup-pre-commit` 移除；`in-progress/` 新增 `software-factory`、`perfect-docs`，`chief-of-staff` 更名 `ea`；`implement` 改为先 commit 再 code-review 并只审本会话提交；`code-review` 审查未提交改动、子代理报告不限 400 词；`setup-matt-pocock-skills` 支持多上下文 `GLOSSARY-MAP.md`、按存在文件选 `CLAUDE.md`/`AGENTS.md`；上游根指令文件改为 `AGENTS.md` 并移除 `CLAUDE.md` symlink；`to-tickets` 支持 wide refactor 的 expand-contract 序列与 sub-issue。
+
+## 六、本地已安装情况
+
+- **2026-09-06 Windows 主机快照（v1.2.3）**：`~/.agents/skills/` 已装仓库技能 **19 项**（另含 `find-skills` 本仓库外技能，共 20）；`~/.config/opencode/skills/` 为其中子集，`~/.claude/skills/` 与 `.agents` 同步；上游源码镜像 `D:\Sources\skills`（v1.2.3 tag）。仓库级工程流：`.agents/skills/`（与全局路径并存）。
+- **2026-12-18 Linux 个人主机 `vince`（oc_ws 副本实测）**：`~/.agents/skills/` 下 Matt Pocock skills 共 **39 项**，与上游 main 目录一致（正式 27 + misc 3 + in-progress 9；另含 getnote/openspec 等非 Matt 技能，共 51 个 `SKILL.md`）；`~/.claude/skills/` 与 `~/.config/opencode/skills/` 在本机不存在。此处只记本机观测，不覆盖上述 Windows 历史记录；详见 [[03.Engineering/Common_Area/AI/matt-pocock-skills-installation-notes|安装记录]]。
 
 ## 慎用提醒
 
@@ -143,5 +158,5 @@ npx skills add mattpocock/skills --skill=grill-me -y -g   # 单个
 
 - 研讨会视频:Full Walkthrough: Workflow for AI Coding (AI Engineer 2026-04-24)
 - 官方文档站:https://www.aihero.dev/posts(7 阶段 / grill-me / to-spec / to-tickets / wayfinder 各篇)
-- skills 仓库:https://github.com/mattpocock/skills (MIT,含 docs/)
+- skills 仓库:https://github.com/mattpocock/skills (MIT,含 docs/；2026-12-18 核对 main `349eb10`，正式版 v1.3.2)
 - 解析文章:https://blog.alexrusin.com/agentic-coding-pipeline-matt-pocock-skills/

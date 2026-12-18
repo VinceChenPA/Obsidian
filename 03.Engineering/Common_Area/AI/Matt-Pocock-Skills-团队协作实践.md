@@ -1,6 +1,6 @@
 ---
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-18
 tags:
   - type/note
   - ai-agent
@@ -16,6 +16,10 @@ source: 98.Raw/2026-12-11-matt-pocock-skills-team-collaboration.md
 > 一句话：**单人玩这套 skill，变的是「谁执行、在哪执行、执行完怎么交接」——把前半段（决策/方案/规格/工单）的产出移出代码仓库、放进远程工单系统，再用 Worktree 工作区与分层 PR 评审接住多人并行。**
 
 > 来源：知乎《Matt Pocock Skills 进阶用法与团队协作实践》（给力盐的AI世界，抓取 2026-12-11）。这是上一页 [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-日常速查图（v1.3.2）|日常速查图]] 的续篇，聚焦多人 / 多仓库场景。
+
+> **2026-12-18 上游复核（main `349eb10`，正式版 v1.3.2）**：四个决策点、四条路径、PR 三段式与当前技能口径一致（`pr` 模板为 Summary / Evidence / Merge Danger；`implement-spec` 为单仓库 + 单集成分支 + 按依赖前沿给子代理各开 worktree，默认只开 draft PR 或不开）。按当前上游 SKILL 修正两处来源细节：
+> - `setup-matt-pocock-skills` 不再固定三问：A 工单位置必问；B 标签仅在已装 `triage` 时问（main 已会在 GitHub/GitLab 自动创建缺失的映射标签）；C 文档布局单上下文默认落 `GLOSSARY.md` + `docs/adr/` 不问，仅发现多个 bounded context 才问是否用 `GLOSSARY-MAP.md`。写文件规则是「已有 `CLAUDE.md` 改它，否则 `AGENTS.md`，两者都无才问用户」。
+> - 默认映射是五个状态标签（`needs-triage` / `needs-info` / `ready-for-agent` / `ready-for-human` / `wontfix`）；`bug` / `enhancement` 是 `triage` 使用的两个分类角色，不在 `setup` 生成的 `triage-labels.md` 五行默认映射表内。上游 `docs/engineering/setup-matt-pocock-skills.md` 仍写「不创建标签」，与 SKILL/changelog 不一致，以 SKILL 为准（文档滞后）。
 
 ## 范围边界
 
@@ -176,7 +180,7 @@ PR 描述固定三段：
 ## 与库内其它笔记的关系
 
 - [[03.Engineering/Common_Area/AI/Matt-Pocock-AI-工作流详解|Matt Pocock AI 工作流详解]]：单人六步主干（grill → to-spec → to-tickets → implement → code-review）；本页是团队/多仓库版本，补充决策点、四条路径、目录规则、工单任务图与 PR 分层。
-- [[03.Engineering/Common_Area/AI/matt-pocock-skills|Matt Pocock Skills — AI 编码方法论]]：skill 全景与 CONTEXT.md / ADR / docs/agents 文件体系；本页的 `setup-matt-pocock-skills` 三个问题即落在这些文件上。
+- [[03.Engineering/Common_Area/AI/matt-pocock-skills|Matt Pocock Skills — AI 编码方法论]]：skill 全景与 GLOSSARY.md（原 CONTEXT.md）/ ADR / docs/agents 文件体系；本页的 `setup-matt-pocock-skills` 问题即落在这些文件上。
 - [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-日常速查图（v1.3.2）|Matt Pocock Skills 日常速查图（v1.3.2）]]：上一篇，单图入口分流。
 - [[03.Engineering/Common_Area/AI/Git Worktree 概念模型|Git Worktree 概念模型]]：路径 D 的"各仓库并行"与 Orca 的工作区隔离同源。
 - [[03.Engineering/Common_Area/AI/Orca-多Agent工作台|Orca 多 Agent 工作台]]：同为多 Agent 编排，Orca 用产品界面表达「父会话/子 Agent 固定仓库」，本页用命令与目录规则表达。

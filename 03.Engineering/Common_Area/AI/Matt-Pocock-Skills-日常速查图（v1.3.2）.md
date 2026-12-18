@@ -5,7 +5,7 @@ tags:
   - Matt-Pocock
   - Skills
 created: 2026-12-10
-updated: 2026-12-11
+updated: 2026-12-18
 status: done
 source: 98.Raw/2026-11-24-matt-pocock-skills-daily-cheatsheet.md
 ---
@@ -13,6 +13,7 @@ source: 98.Raw/2026-11-24-matt-pocock-skills-daily-cheatsheet.md
 
 > 来源：微信公众号「会走的月亮井」《Matt Pocock Skills 日常速查图》（2026-11-24，单张图片版）。本文是**提纯版**：把一张图拆成三张决策表，去掉版式；原文转写与原图见 [`98.Raw/2026-11-24-matt-pocock-skills-daily-cheatsheet.md`](../../../98.Raw/2026-11-24-matt-pocock-skills-daily-cheatsheet.md)。
 > 与库内旧页的关系：[[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-工作流速查|工作流速查（8 图，v1.2.3 基线）]] 讲会话判断与易错点，本页是 v1.3.2 单页速查，两者互补无冲突。
+> **2026-12-18 上游复核（main `349eb10`，正式版 v1.3.2）**：正式插件仍为 **27 项**，技能名称与本页清单一致。`pr` 为 model-invoked，`retro`/`implement-spec` 为 user-invoked。上游 `ask-matt` 主线顺序是 `... code-review → pr（需要 PR 时）→ retro`；本页保留原图把 `retro` 画在 `pr` 之前的顺序，属画法差异（`retro` 是末步复盘，`pr` 可独立被触发）。领域中词典 v1.3.0 起为 `GLOSSARY.md` / 多上下文 `GLOSSARY-MAP.md`（原 `CONTEXT.md` / `CONTEXT-MAP.md`）。
 > 相关笔记：[[03.Engineering/Common_Area/AI/matt-pocock-skills|Matt Pocock Skills — AI 编码方法论]]、[[03.Engineering/Common_Area/AI/Matt-Pocock-AI-工作流详解|AI 工作流详解]]、[[03.Engineering/Common_Area/AI/AI Workflow 编排（grill-with-docs × OpenSpec × Matt ticket flow）|AI 工作流编排]]
 
 ## 一句话结论
@@ -93,6 +94,7 @@ grill-with-docs 讨论需求
 - **原型支线两头都是 `handoff`**：去时要写清"待验证问题"，回时要带回"验证结论"，否则原型变成又一次没结论的讨论。
 - **`pr` 只是可选收尾**：没有对外交付需求时，`retro` 就是终点。
 - **`grill-me` 与 `grill-with-docs` 的分界是"在不在仓库"**：没有项目目录、只聊想法用前者；要落 `GLOSSARY.md` / ADR 用后者。
+- **`pr` 不是必走终点**：上游 `pr` 只负责 PR 正文格式（Summary / Evidence / Merge Danger），不推送、不开 PR；不开 PR 时 `retro` 即收尾。
 
 ## 原图
 
