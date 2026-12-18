@@ -2,7 +2,7 @@
 tags:
   - type/note
 created: 2026-06-03
-updated: 2026-06-03
+updated: 2026-12-18
 status: done
 source:
 ---
@@ -26,14 +26,49 @@ Spec-Driven Development（SDD）是一种以**规范（spec）优先于代码**�
 
 ### 1. OpenSpec
 
+> **2026-12-18 更新（版本核对）**：本机全局安装 `@fission-ai/openspec` 为 **2.4.1**（npm `latest` 同为 **2.4.1**，当前无更新版本；Node.js 要求 `>=22.20.0`，本机 `v24.22.3` 满足）。旧笔记未记录版本，原 `/opsx:*` 命令表为 2026-06-03 记录，已被 OpenSpec 2.4.1 的 CLI + agent skills 工作流取代，保留作历史对照；当前用法见下方「OpenSpec 2.4.1 工作流」。
+
 - **开源**（MIT），Node.js CLI（`@fission-ai/openspec`）
-- **最轻**：3 步走 `/opsx:propose → apply → archive`
+- **最轻**：轻量流程（旧表述 3 步 `/opsx:propose → apply → archive`；2.4.1 对应 `openspec new change` → artifacts → `openspec validate` → `openspec archive`）
 - **无绑定**：支持 25+ AI 工具，包括 opencode、Claude Code、Cursor、Copilot
 - **Brownfield 优先**：适合现有项目渐进引入
 - **核心概念**：Delta Spec（只记录变更差异，归档时自动合并到主 spec）
-- **目录结构**：`openspec/specs/`（主 spec）+ `openspec/changes/`（变更）
+- **目录结构**：`openspec/config.yaml` + `openspec/specs/`（主 spec）+ `openspec/changes/`（变更）+ `openspec/changes/archive/`（归档）
 
-#### OpenSpec 命令
+#### OpenSpec 2.4.1 工作流（2026-12-18 核对）
+
+**CLI 命令**
+
+| 命令 | 用途 |
+|---|---|
+| `openspec init` | 初始化项目 `openspec/` 目录与配置 |
+| `openspec new change <name>` | 创建变更目录（proposal → specs → design → tasks） |
+| `openspec status --change <name>` | 查看变更 artifacts 完成状态 |
+| `openspec instructions [artifact]` | 输出指定 artifact/create/apply/archive 的详细指引 |
+| `openspec list [--specs]` | 列出活跃变更或主 specs |
+| `openspec show <item>` | 查看变更或 spec 内容 |
+| `openspec validate [item]` / `--specs --strict` / `--all` | 校验变更或主 spec 格式 |
+| `openspec archive <name>` | 将已完成变更的 delta 合并到主 spec 并归档 |
+| `openspec schemas` / `templates` / `context` / `doctor` / `view` | 查看工作流 schema、模板、工作上下文、健康检查与仪表盘 |
+
+**当前环境 agent skills（7 项）**
+
+- `openspec`：总入口与路由
+- `openspec-explore`：探索想法/问题
+- `openspec-propose`：创建变更并一次生成 proposal/specs/design/tasks
+- `openspec-apply-change`：实现 tasks
+- `openspec-archive-change`：完成后归档并更新主 spec
+- `openspec-sync-specs`：仅同步 delta 到主 spec（不归档）
+- `openspec-update-change`：修订既有变更规划 artifacts（不改代码）
+
+**Spec 格式与验证**
+
+- 默认 schema：`spec-driven`，artifacts：`proposal → specs → design → tasks`
+- 主 spec：`openspec/specs/<capability>/spec.md`，包含 `## Purpose`、`## Requirements`、`### Requirement:<名称>`、`#### Scenario:<名称>`（WHEN/THEN）
+- 变更 delta：`openspec/changes/<name>/specs/<capability>/spec.md`，使用 `## ADDED/MODIFIED/REMOVED/RENAMED Requirements`
+- 校验：普通 `openspec validate`；严格 `openspec validate --specs --strict` / `openspec validate <change> --strict`
+
+#### 旧版命令（2026-06-03 记录，已被 2.4.1 取代，保留作历史对照）
 
 | 命令 | 用途 |
 |---|---|
@@ -43,10 +78,9 @@ Spec-Driven Development（SDD）是一种以**规范（spec）优先于代码**�
 | `/opsx:explore` | 探索式对话，需求不清晰时使用 |
 | `/opsx:verify` | 验证实现是否与 artifacts 一致（扩展模式） |
 
-- **VS Code 集成**：通过 GitHub Copilot（`.github/prompts/`）或 Continue 插件（`.continue/prompts/`）
-- **Copilot 语法**：使用**短横线** `/opsx-propose`（不能用冒号 `/opsx:propose`，那是 Claude Code 的语法）
-- **初始化命令**：`openspec init` 交互选择 `github-copilot`，命令安装到 `.github/prompts/opsx-*.prompt.md`
-- **依赖**：Node.js 20.19+
+- **旧版 VS Code 集成**：通过 GitHub Copilot（`.github/prompts/`）或 Continue 插件（`.continue/prompts/`）；旧 Copilot 语法使用短横线 `/opsx-propose`（冒号 `/opsx:propose` 为 Claude Code 语法）
+- **初始化命令**：`openspec init` 交互选择 `github-copilot` 时旧版安装到 `.github/prompts/opsx-*.prompt.md`
+- **依赖**：Node.js `>=22.20.0`（旧记录 20.19+ 已被 2.4.1 取代）
 
 ### 2. GitHub Spec Kit
 
@@ -97,7 +131,7 @@ Spec-Driven Development（SDD）是一种以**规范（spec）优先于代码**�
 
 ## AI Vibe Coding 下的 SDD 实践建议
 
-- **小功能 / 个人项目** → OpenSpec（3 步搞定，`/opsx-propose → apply → archive`）
+- **小功能 / 个人项目** → OpenSpec（轻量流程；2.4.1 为 `openspec new change` → artifacts → `openspec validate` → `openspec archive`，旧表述 3 步 `/opsx-propose → apply → archive` 已被取代）
 - **团队 / 正式项目** → Spec Kit（宪法约束 + 模板驱动，保证 AI 输出一致性）
 - **关键原则**：
   - spec 与代码一起提交，永不丢弃
