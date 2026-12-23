@@ -1,6 +1,6 @@
 ---
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-23
 tags:
   - type/note
   - ai-agent
@@ -98,6 +98,7 @@ source: 98.Raw/2026-12-11-orca-多agent工作台.md
 
 ## 与本库其它笔记的关系
 
+- [[03.Engineering/Common_Area/AI/Orca-工作原理与Bot架构|Orca 工作原理与 Bot 架构]]：底层机制提纯——运行时 daemon / 双路 Agent 接入 / Bot 不是独立 harness（依托外部 Agent CLI）/ 远程 E2EE 与本机实测。
 - [[03.Engineering/Common_Area/AI/Git Worktree 概念模型|Git Worktree 概念模型]]：Orca 的工作区就是 Git Worktree 的产品化封装（含多检出隔离、同分支互斥等约束）。
 - [[03.Engineering/Common_Area/AI/DeepSeek Harness 最佳实践|DeepSeek Harness 最佳实践]]、[[03.Engineering/Common_Area/AI/OpenCode-v2-架构深读|OpenCode v2 架构深读]]：文中列为可接入的 Agent；Orca 本身不提供模型，只做编排与可视化。
 - [[03.Engineering/Common_Area/AI/Matt-Pocock-AI-工作流详解|Matt Pocock AI 工作流详解]]：同属「按阶段分工 + 用便宜模型干粗活」的思路；Orca 把这套分工落到多 Agent 的产品界面。
