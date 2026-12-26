@@ -1,6 +1,6 @@
 ---
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-26
 tags:
   - type/note
   - ai-agent
@@ -91,6 +91,7 @@ source: 98.Raw/2026-12-23-orca工作原理与bot架构.md
 ## 相关笔记
 
 - [[03.Engineering/Common_Area/AI/Orca-多Agent工作台|Orca 多 Agent 工作台]]：产品使用入门（项目/工作区/Bot/手机接管/安装）。
+- [[03.Engineering/Common_Area/AI/Orca-使用判断与工程管理|Orca 使用判断与工程管理]]：何时值得用、编排成本、Git 仓库共享记忆与五样东西、使用注意事项与“不是 Kubernetes”的判断。
 - [[03.Engineering/Common_Area/AI/Git Worktree 概念模型|Git Worktree 概念模型]]：Orca 的隔离单位与 Git 底层规则。
 - [[03.Engineering/Common_Area/AI/OpenCode-v2-架构深读|OpenCode v2 架构深读]]、[[03.Engineering/Common_Area/AI/DeepSeek Harness 最佳实践|DeepSeek Harness 最佳实践]]：常见可接 Harness 的机制。
 - [[03.Engineering/Common_Area/AI/Coding Agent Harness 工程约束体系|Coding Agent Harness 工程约束体系]]、[[03.Engineering/Common_Area/AI/Harness-Engineering-五层架构与强制力|Harness Engineering：五层架构与强制力]]：Harness / 约束 / 权限边界的原理背景。

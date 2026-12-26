@@ -3,7 +3,7 @@ tags:
   - type/note
   - MOC
 created: 2026-09-06
-updated: 2026-12-23
+updated: 2026-12-26
 status: active
 source:
 ---
@@ -53,6 +53,7 @@ source:
 - [[03.Engineering/Common_Area/AI/Claude Code|Claude Code — 规则文件/skill 布局/命令清单与 opencode·DSH 对照]]
 - [[03.Engineering/Common_Area/AI/Orca-多Agent工作台|Orca 多 Agent 工作台 — 一个窗口编排多 Agent：Worktree 工作区 / Bot 托管 / 手机接管]]
 - [[03.Engineering/Common_Area/AI/Orca-工作原理与Bot架构|Orca 工作原理与 Bot 架构 — BYOA 调度层：运行时 daemon / PTY+结构化接入 / Bot≠独立 Harness / 远程 E2EE（含本机实测）]]
+- [[03.Engineering/Common_Area/AI/Orca-使用判断与工程管理|Orca 使用判断与工程管理 — 可试但别过度依赖：编排四成本 / Git 仓库共享记忆 / 五样东西 / 五条注意事项 / 不是 Agent 时代 Kubernetes]]
 - [[03.Engineering/Common_Area/AI/copilot vs opencode|copilot vs opencode]]
 - [[03.Engineering/Common_Area/AI/Snippets|AI 编程环境五层概念（Rules/Memories/MCP/Skill/Workflow）]]
 
