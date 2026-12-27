@@ -5,7 +5,7 @@ tags:
   - finance/trading
   - database/schema
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-27
 status: active
 source: 98.Raw/2026-12-18-量化研究层数据库Schema设计会话.md
 ---
@@ -94,6 +94,7 @@ source: 98.Raw/2026-12-18-量化研究层数据库Schema设计会话.md
 
 ## 相关笔记
 
+- [[03.Engineering/SQL/DuckDB-学习指南|DuckDB 学习指南]]：DuckDB 2.0 LTS、Parquet/Python、并发与性能、迁移注意与常见坑。
 - [[06.Personal/量化/量化金融数据库选型-可行性研究|量化金融数据库选型（可行性研究）]]
 - [[06.Personal/量化/量化系统设计原则-可互换迁移与一致性|量化系统设计原则：可互换迁移与一致性]]
 - [[06.Personal/量化/QMT|QMT 量化交易]]
