@@ -55,6 +55,7 @@ source:
 - [[03.Engineering/Common_Area/AI/Orca-工作原理与Bot架构|Orca 工作原理与 Bot 架构 — BYOA 调度层：运行时 daemon / PTY+结构化接入 / Bot≠独立 Harness / 远程 E2EE（含本机实测）]]
 - [[03.Engineering/Common_Area/AI/Orca-使用判断与工程管理|Orca 使用判断与工程管理 — 可试但别过度依赖：编排四成本 / Git 仓库共享记忆 / 五样东西 / 五条注意事项 / 不是 Agent 时代 Kubernetes]]
 - [[03.Engineering/Common_Area/AI/小模型-本地运行与选型|小模型本地运行与选型 — 实际意义/用途、2026 代表开源小模型、本机（i5-3570K 无 AVX2/15GB/无 GPU）可跑性与推荐]]
+- [[03.Engineering/Common_Area/AI/Qwen3.5-0.8B-本地资源占用|Qwen3.5 0.8B 本地资源占用 — 磁盘 0.53–1.3 GB / 内存 1.0–2.5 GB / KV 12 KiB/token / 本机可运行与速度推断]]
 - [[03.Engineering/Common_Area/AI/copilot vs opencode|copilot vs opencode]]
 - [[03.Engineering/Common_Area/AI/Snippets|AI 编程环境五层概念（Rules/Memories/MCP/Skill/Workflow）]]
 
