@@ -44,6 +44,23 @@ DuckDB 官方设计目标：**简单（无服务、无外部依赖）、可移�
 - **原生存储**：单文件 `.duckdb`，支持 ART 二级索引（点查）和磁盘 spill（`memory_limit`、`temp_directory`）。
 - **扩展机制**：Parquet、JSON、ICU、httpfs/S3、Postgres、Iceberg、Delta、DuckLake、FTS、Spatial 等都是扩展；核心扩展可自动加载。
 
+## 2.5 设计动机与内部架构（2023 知乎回答补充）
+
+来自知乎回答《如何评价 DuckDB?》（谭巍，2023-05-02）的技术视角（回答写在 DuckDB 2.0 之前，个别细节已有演进而非矛盾）：
+
+- **血统**：荷兰 CWI 数据库组（MonetDB、Vectorwise 同源）在做嵌入式分析项目 MonetDBLite 时发现边缘计算 AP 分析市场的需求与限制，后来启动 DuckDB；目标包括：
+  1. **OLAP + ETL 混合负载**：处理分析查询的同时不完全牺牲 OLTP 性能，支持批量 append/update；
+  2. **传输效率**：进程内与宿主应用共享地址空间，DBMS 与机器学习/绘图等应用之间传数据方便；
+  3. **弹性/可靠性**：边缘硬件差异大、更易故障，嵌入式 DBMS 要检测问题并防止数据损坏；
+  4. **资源协作**：DB 不是机器唯一使用者，要能优雅适应 CPU/内存资源争用。
+- **主要组件**：Parser → Logical Planner（binder + plan generator + 统计信息传播）→ Optimizer（动态规划 join order，复杂 join graph 回退贪心；子查询消除；表达式 rewrite；采样 + HyperLogLog 基数估计；physical planner 选 hash/sort-merge join）→ Execution Engine + Transaction/Storage Managers。
+- **执行引擎演进**：最早是 pull-based Volcano + `GetChunk`（并行靠 Exchange Operator，存在 plan explosion、数据倾斜、中间结果物化成本）；**2021 年切换为 push-based pipelines + Morsel-driven 并行**。算子抽象为 Source / Operator / Sink；push 模型让控制流显式化，可利用 vector cache、scan sharing、backpressure、async I/O。
+- **Vector 设计**：自定义向量格式类似 Arrow 但更偏执行优化（与 Velox 团队交流）；统一 `selection` 数组访问不同物理格式；字符串短串 inline、长串 4-byte prefix + 8-byte pointer；`STRUCT` 用多个 vector 表达、`LIST` 用 offset+length 表达，从而复用现有算子计算嵌套类型；**因可移植性不采用 JIT**（避免 LLVM 等大依赖）。
+- **事务与 MVCC**：ACID；受 HyPer 启发的 MVCC 变体、快照隔离 + 乐观并发控制；更新同一行会 abort 当前事务；in-place 更新 + undo buffer。
+- **存储**：单文件 block-based（block 4K，WAL 独立文件）；表水平切 row group（当时约 120K 行），row group 内列存；**轻量级压缩**（RLE/bitpacking/dictionary/FOR/delta）优先于 gzip/zstd 等重量级压缩，便于部分解压与执行；每个块带每列 min/max 索引（zonemap）和轻量级索引。
+- **内存/外部存储**：lock-free buffer manager（约 256KB 粒度）；支持 larger-than-memory（out-of-core）执行，内存不足时 hash join 退化为 sort-merge join 等，追求性能平滑下降；外部格式（Parquet/CSV/JSON/Arrow/Pandas/SQLite/Postgres）、可插拔 catalog、可插拔文件系统/HTTP/S3、扩展（`INSTALL`/`LOAD`）、WASM。
+- **版本演进注记（2.0 后）**：回答中“Parser 源自 Postgres”已被 2.0 的 PEG parser 取代（可加载 `legacy_parser` 回退）；“无服务器进程”仍是默认，但 2.0 新增可选 Quack 客户端-服务器模式；其余 MVCC、push-based pipelines、向量化、轻量压缩、zonemap 等基础设计延续。
+
 ## 3. DuckDB 2.0 重点新功能（2026-10-21，Cinnamon Teal）
 
 | 功能 | 要点 |
@@ -272,3 +289,4 @@ SET preserve_insertion_order = false;  -- 常见批量导入/聚合加速选项
 - [Concurrency](https://duckdb.org/docs/2.0/connect/concurrency)
 - [Extensions](https://duckdb.org/docs/2.0/extensions/overview)
 - 离线文档：https://blobs.duckdb.org/docs/duckdb-docs.md （Markdown，约 5MB）
+- 知乎《如何评价 DuckDB?》（谭巍，2023-05-02）：[[98.Raw/2026-12-27-zhihu-duckdb-如何评价|原文 raw]]
