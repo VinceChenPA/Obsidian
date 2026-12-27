@@ -277,6 +277,21 @@ SET preserve_insertion_order = false;  -- 常见批量导入/聚合加速选项
 - 2.0 新格式旧版读不了；共享文件部署必须统一版本或写旧格式。
 - 依赖固定 1.5.6 的旧环境（无 AVX2）别盲目升级 2.x；先在影子环境测试。
 
+## 原文配图（知乎回答，共 10 张）
+
+以下配图取自知乎回答《如何评价 DuckDB?》（谭巍，2023-05-02），已保存到 `99.Attachments/duckdb-zhihu-01.webp` … `duckdb-zhihu-10.webp`（原文图 11 为空占位 SVG，跳过）。
+
+![[99.Attachments/duckdb-zhihu-01.webp|知乎回答配图 1]]
+![[99.Attachments/duckdb-zhihu-02.webp|知乎回答配图 2]]
+![[99.Attachments/duckdb-zhihu-03.webp|知乎回答配图 3]]
+![[99.Attachments/duckdb-zhihu-04.webp|知乎回答配图 4]]
+![[99.Attachments/duckdb-zhihu-05.webp|知乎回答配图 5]]
+![[99.Attachments/duckdb-zhihu-06.webp|知乎回答配图 6]]
+![[99.Attachments/duckdb-zhihu-07.webp|知乎回答配图 7]]
+![[99.Attachments/duckdb-zhihu-08.webp|知乎回答配图 8]]
+![[99.Attachments/duckdb-zhihu-09.webp|知乎回答配图 9]]
+![[99.Attachments/duckdb-zhihu-10.webp|知乎回答配图 10]]
+
 ## 参考来源
 
 - [Why DuckDB](https://duckdb.org/why_duckdb)
