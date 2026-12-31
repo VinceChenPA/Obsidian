@@ -7,7 +7,7 @@ tags:
   - 系统迁移
   - 稳定性
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-31
 status: done
 source: 98.Raw/2026-11-29-linux主机选型与迁移.md
 ---
@@ -139,3 +139,4 @@ xrdp 只监听本地：`port=tcp://127.0.0.1:3389`（`/etc/xrdp/xrdp.ini`），�
 - [[03.Engineering/Common_Area/Linux/Linux 发行版选型（个人开发主机）|Linux 发行版选型]]
 - [[03.Engineering/Common_Area/Linux/opencode-server-resource-optimization|opencode 服务器资源优化]]
 - [[03.Engineering/Common_Area/Linux/nginx-reverse-proxy|Nginx 反向代理]]
+- [[03.Engineering/Common_Area/Linux/Tailscale-只读安全审计-2026-12-31|Tailscale 网络只读安全审计（2026-12-31）— 本机加固验收与后续建议]]

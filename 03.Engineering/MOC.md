@@ -3,7 +3,7 @@ tags:
   - type/note
   - MOC
 created: 2026-05-04
-updated: 2026-12-27
+updated: 2026-12-31
 status: active
 source:
 ---
@@ -71,3 +71,4 @@ source:
 - [[03.Engineering/Common_Area/Linux/Linux 主机落地清单（分区·固件·NTFS·迁移）|Linux 主机落地清单（分区·固件·NTFS·迁移）]]
 - [[03.Engineering/Common_Area/Linux/LVM + ext4 安全配置|LVM + ext4 安全配置]]
 - [[03.Engineering/Common_Area/Linux/DSH 沙箱 SSH 报 Bad owner or permissions|DSH 沙箱 SSH 报 Bad owner or permissions — userns id 映射排障]]
+- [[03.Engineering/Common_Area/Linux/Tailscale-只读安全审计-2026-12-31|Tailscale 网络只读安全审计（2026-12-31）— 加固验收、剩余风险与 P0/P1/P2 加固建议]]
