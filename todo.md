@@ -20,5 +20,6 @@ source:
 
 - [ ] 引入一个 Jira defect triage bot ｜ P2
 - [ ] 创建一个类似于知乎 MCP 的哔哩哔哩 MCP 工具 ｜ P2 ｜ [[03.Engineering/Common_Area/Linux/zhihu-mcp-setup|知乎 MCP 配置]]
+- [ ] 学习 Matt Pocock 介绍的 home repo 理念并应用于实际项目 ｜ P2 ｜ [Matt Pocock 讲解：让所有 Agent 都从同一个仓库启动丨home repo 模式](https://b23.tv/bSiHpuv)
 
 ## 归档
