@@ -2,7 +2,7 @@
 tags:
   - type/todo
 created: 2026-11-11
-updated: 2026-11-11
+updated: 2027-01-02
 status: active
 source:
 ---
@@ -17,5 +17,7 @@ source:
 ## 进行中
 
 ## 待办
+
+- [ ] 引入一个 Jira defect triage bot ｜ P2
 
 ## 归档
