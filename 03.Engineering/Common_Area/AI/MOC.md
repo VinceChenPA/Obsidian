@@ -3,7 +3,7 @@ tags:
   - type/note
   - MOC
 created: 2026-09-06
-updated: 2026-12-27
+updated: 2027-01-02
 status: active
 source:
 ---
@@ -14,7 +14,7 @@ source:
 
 ## AI 编码方法论与 Skills
 
-> **Matt Pocock 系列读法（2026-12）**：基线 v1.2.3 → `matt-pocock-skills`（方法论）、`安装记录`、`AI 工作流详解`（7 阶段）；路由层 → `工作流速查`（8 图）；最新口径 → `日常速查图（v1.3.2）`（单图）与 `团队协作实践`（多人/多仓库续篇）。**2026-12-18 对上游 main `349eb10` / 正式版 v1.3.2 复核**：正式插件 27 项（engineering 20 + productivity 7），`retro`/`implement-spec`/`pr` 已入列，v1.3.0 移除 `resolving-merge-conflicts`，`CONTEXT.md`/`CONTEXT-MAP.md` → `GLOSSARY.md`/`GLOSSARY-MAP.md`，安装指令与 misc/in-progress 桶已更新；各页页首均有版本注记。新读者先看「日常速查图」+「团队协作实践」，需要原理再回 `matt-pocock-skills`。
+> **Matt Pocock 系列读法（2026-12）**：基线 v1.2.3 → `matt-pocock-skills`（方法论）、`安装记录`、`AI 工作流详解`（7 阶段）；路由层 → `工作流速查`（8 图）；最新口径 → `日常速查图（v1.3.2）`（单图）与 `团队协作实践`（多人/多仓库续篇）；多仓组织 → `Matt-Pocock-Home-Repo-理念与实践`（2026-11 提出的 Home Repo 模式，含本机应用建议）。**2026-12-18 对上游 main `349eb10` / 正式版 v1.3.2 复核**：正式插件 27 项（engineering 20 + productivity 7），`retro`/`implement-spec`/`pr` 已入列，v1.3.0 移除 `resolving-merge-conflicts`，`CONTEXT.md`/`CONTEXT-MAP.md` → `GLOSSARY.md`/`GLOSSARY-MAP.md`，安装指令与 misc/in-progress 桶已更新；各页页首均有版本注记。新读者先看「日常速查图」+「团队协作实践」，需要原理再回 `matt-pocock-skills`。
 
 - [[03.Engineering/Common_Area/AI/Coding Agent Harness 工程约束体系|Coding Agent Harness 工程约束体系 — 认知/代码库/验收三层 + 纠偏三问]]
 - [[03.Engineering/Common_Area/AI/Frontier-Engineering|Frontier Engineering（前沿工程）— Kiro 的 10 条原则]]
@@ -24,6 +24,7 @@ source:
 - [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-工作流速查|Matt Pocock Skills 工作流速查（8 图：入口分流 · 会话决策 · 情境速查）]]
 - [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-日常速查图（v1.3.2）|Matt Pocock Skills 日常速查图（v1.3.2 单图：入口 · 主线三岔 · 10 项卡点）]]
 - [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-团队协作实践|Matt Pocock Skills 团队协作实践 — 四决策点 / 四条路径 / 跨仓库目录 / 工单任务图 / PR 分层]]
+- [[03.Engineering/Common_Area/AI/Matt-Pocock-Home-Repo-理念与实践|Matt Pocock Home Repo 理念与实践 — 多仓共享 skills/规则/wiki/工具的单入口模式、四步 setup、第三方限制与本机应用建议]]
 - [[03.Engineering/Common_Area/AI/AI Workflow 编排（grill-with-docs × OpenSpec × Matt ticket flow）|AI 工作流编排 — grill-with-docs × OpenSpec × Matt ticket flow]]
 - [[03.Engineering/Common_Area/AI/llm-wiki|LLM Wiki — 用 LLM 增量维护个人知识库]]
 - [[03.Engineering/Common_Area/AI/LLM-Wiki-中文实践指南|LLM Wiki 中文实践指南 — 工作流/最佳实践/技巧]]

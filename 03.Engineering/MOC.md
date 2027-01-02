@@ -3,7 +3,7 @@ tags:
   - type/note
   - MOC
 created: 2026-05-04
-updated: 2026-12-31
+updated: 2027-01-02
 status: active
 source:
 ---
@@ -38,6 +38,7 @@ source:
 - [[03.Engineering/Common_Area/AI/Matt-Pocock-AI-工作流详解|Matt Pocock AI 工作流详解（7 阶段 + 命令顺序）]]
 - [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-工作流速查|Matt Pocock Skills 工作流速查（8 图：入口分流 · 会话决策 · 情境速查）]]
 - [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-团队协作实践|Matt Pocock Skills 团队协作实践 — 四决策点 / 四条路径 / 跨仓库目录 / 工单任务图 / PR 分层]]
+- [[03.Engineering/Common_Area/AI/Matt-Pocock-Home-Repo-理念与实践|Matt Pocock Home Repo 理念与实践 — 多仓 Agent 共享入口模式、设置流程与本机落地建议]]
 - [[03.Engineering/Common_Area/AI/Spec-Driven Development|Spec-Driven Development (SDD) — 工具对比与实操指南]]
 - [[03.Engineering/Common_Area/AI/AI Workflow 编排（grill-with-docs × OpenSpec × Matt ticket flow）|AI 工作流编排 — grill-with-docs × OpenSpec × Matt ticket flow]]
 - [[03.Engineering/Common_Area/AI/AI Agent 规则文件体系|AI Agent 规则文件体系（AGENTS/CONTEXT/CLAUDE）]]
