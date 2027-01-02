@@ -24,7 +24,7 @@ source:
 - [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-工作流速查|Matt Pocock Skills 工作流速查（8 图：入口分流 · 会话决策 · 情境速查）]]
 - [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-日常速查图（v1.3.2）|Matt Pocock Skills 日常速查图（v1.3.2 单图：入口 · 主线三岔 · 10 项卡点）]]
 - [[03.Engineering/Common_Area/AI/Matt-Pocock-Skills-团队协作实践|Matt Pocock Skills 团队协作实践 — 四决策点 / 四条路径 / 跨仓库目录 / 工单任务图 / PR 分层]]
-- [[03.Engineering/Common_Area/AI/Matt-Pocock-Home-Repo-理念与实践|Matt Pocock Home Repo 理念与实践 — 多仓共享 skills/规则/wiki/工具的单入口模式、四步 setup、第三方限制与本机应用建议]]
+- [[03.Engineering/Common_Area/AI/Matt-Pocock-Home-Repo-理念与实践|Matt Pocock Home Repo 理念与实践 — 多仓共享 skills/规则/wiki/工具的单入口模式、四步 setup、知乎社区增量（单真身/软链、AGENTS/CLAUDE 适配、worktree 运维）与本机应用建议]]
 - [[03.Engineering/Common_Area/AI/AI Workflow 编排（grill-with-docs × OpenSpec × Matt ticket flow）|AI 工作流编排 — grill-with-docs × OpenSpec × Matt ticket flow]]
 - [[03.Engineering/Common_Area/AI/llm-wiki|LLM Wiki — 用 LLM 增量维护个人知识库]]
 - [[03.Engineering/Common_Area/AI/LLM-Wiki-中文实践指南|LLM Wiki 中文实践指南 — 工作流/最佳实践/技巧]]
