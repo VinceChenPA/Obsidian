@@ -44,20 +44,25 @@
 - `Home.md` — 全库导航入口（根级）
 - `log.md` — 追加式操作日志（根级，格式：`## [YYYY-MM-DD] <操作> | <说明>`）
 - `quicknote.md` — 全库收件箱（根级，`type/quicknote`、`status: unread` 待消化）
+- `todo.md` — 唯一活跃待办清单（根级，规则见下）
+- `GEMINI.md` — Gemini CLI 的入口指针；规则以本文件为准
 - `00.DailyLogs/` — 日期命名的日志（`YYYY-MM-DD.md`）
 - `01.ReadingLogs/` — 读书/文章笔记，含 `MOC.md`
 - `02.Domain/` — 领域知识（金融 BASEL 3 等），含 `MOC.md`
-- `03.Engineering/` — 工程技术（Python/SQL/dbt/k8s/GCP/Linux/AI），子目录含 `MOC.md`
+- `03.Engineering/` — 工程技术（Python/SQL/dbt/k8s/GCP/Linux/AI），部分子目录含 `MOC.md`
 - `04.Career/` — 职业发展，含 `MOC.md`
 - `05.Health/` — 健康医学（`心脏瓣膜病/` 与 `中医/` 两个子目录），含 `MOC.md`
 - `06.Personal/` — 个人项目与思考，含 `MOC.md`
 - `98.Raw/` — 原始来源层：文章 / 报告 / 转录等**不可变原文**（LLM 只读，规则见目录内 `README.md`）
 - `99.Attachments/` — 附件（图片等）
 - `Templates/` — 笔记模板（`generic_template.md` / `QuickNote_Template.md` / `todo_template.md`）
+- `.agents/skills/` — harness 技能目录（当前含 `vault-lint`），属于工具层，不参与笔记 MOC
 
 > **三层结构（LLM Wiki）**：原始来源 = `98.Raw/`（附件图片放 `99.Attachments/`）→ wiki = `00.`–`06.` 主题笔记 + 各 `MOC.md` → schema = 本文件。外部导入的原始材料先落 `98.Raw/`，消化后**原文保留**；会话内形成、值得归档的**完整答复同样先落 `98.Raw/`**，wiki 只放提纯版（原文与提纯版分离，`source` 指向 raw）；临时速记放根级 `quicknote.md`，消化后移除。三层必须闭合：**不允许 wiki 有提纯版而 `98.Raw/` 没有原文**。
 
-每个主分类内都有 `MOC.md`（内容地图），先读对应 MOC 再操作。
+每个主分类内都有 `MOC.md`（内容地图），先读对应 MOC 再操作。`00.DailyLogs/` 为日期日志，不设 MOC。
+
+**MOC 分层规则**：主分类必须有 `MOC.md`；子目录在约 ≥10 篇或成为独立主题时设独立 MOC（当前 AI、Python、SQL、Linux），其余子目录由父 MOC 直接收录。父 MOC 已有子 MOC 时只链子 MOC，不再重复展开子目录笔记。
 
 ## 约定
 

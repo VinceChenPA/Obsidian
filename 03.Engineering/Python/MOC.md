@@ -3,12 +3,14 @@ tags:
   - type/note
   - MOC
 created: 2026-05-04
-updated: 2026-12-09
+updated: 2027-01-02
 status: active
 source:
 ---
 
 # Python · 内容地图
+
+> 返回：[[Home|首页]] · 上级：[[03.Engineering/MOC|工程技术]]
 
 ## 基础
 - [[03.Engineering/Python/Foundations/Exception|异常处理]]

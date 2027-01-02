@@ -10,6 +10,8 @@ source:
 
 # AI 辅助开发 · 内容地图
 
+> 返回：[[Home|首页]] · 上级：[[03.Engineering/MOC|工程技术]]
+
 > AI 编码方法论 / AI Agent / 工作流归档区。归口 `03.Engineering/Common_Area/AI/`。
 
 ## AI 编码方法论与 Skills

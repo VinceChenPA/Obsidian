@@ -3,12 +3,14 @@ tags:
   - type/note
   - MOC
 created: 2026-05-04
-updated: 2026-12-27
+updated: 2027-01-02
 status: active
 source:
 ---
 
 # SQL · 内容地图
+
+> 返回：[[Home|首页]] · 上级：[[03.Engineering/MOC|工程技术]]
 
 - [[03.Engineering/SQL/CTE|CTE 公共表表达式]]
 - [[03.Engineering/SQL/BigQuery与parquet数据类型映射|BigQuery 与 Parquet 数据类型映射]]

@@ -3,12 +3,14 @@ tags:
   - type/note
   - MOC
 created: 2026-05-04
-updated: 2026-12-20
+updated: 2027-01-02
 status: active
 source:
 ---
 
 # 个人 · 内容地图
+
+> 返回：[[Home|首页]]
 
 - [[06.Personal/发展方向|发展方向（AI + 量化）]]
 - [[06.Personal/量化/QMT|QMT 量化交易]]
