@@ -19,5 +19,6 @@ source:
 ## 待办
 
 - [ ] 引入一个 Jira defect triage bot ｜ P2
+- [ ] 创建一个类似于知乎 MCP 的哔哩哔哩 MCP 工具 ｜ P2 ｜ [[03.Engineering/Common_Area/Linux/zhihu-mcp-setup|知乎 MCP 配置]]
 
 ## 归档
