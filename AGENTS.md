@@ -46,21 +46,22 @@
 - `quicknote.md` — 全库收件箱（根级，`type/quicknote`、`status: unread` 待消化）
 - `todo.md` — 唯一活跃待办清单（根级，规则见下）
 - `GEMINI.md` — Gemini CLI 的入口指针；规则以本文件为准
-- `00.DailyLogs/` — 日期命名的日志（`YYYY-MM-DD.md`）
+- `00.DailyLogs/` — 历史日期日志（当前 5 篇均为 2023 年，暂未持续维护；`YYYY-MM-DD.md`）
 - `01.ReadingLogs/` — 读书/文章笔记，含 `MOC.md`
 - `02.Domain/` — 领域知识（金融 BASEL 3 等），含 `MOC.md`
 - `03.Engineering/` — 工程技术（Python/SQL/dbt/k8s/GCP/Linux/AI），部分子目录含 `MOC.md`
+- `03.Engineering/Common_Area/` — 跨技术栈通用工具/方法（当前 AI、git、Linux），与具体数据栈/平台主题分开
 - `04.Career/` — 职业发展，含 `MOC.md`
 - `05.Health/` — 健康医学（`心脏瓣膜病/` 与 `中医/` 两个子目录），含 `MOC.md`
 - `06.Personal/` — 个人项目与思考，含 `MOC.md`
 - `98.Raw/` — 原始来源层：文章 / 报告 / 转录等**不可变原文**（LLM 只读，规则见目录内 `README.md`）
 - `99.Attachments/` — 附件（图片等）
 - `Templates/` — 笔记模板（`generic_template.md` / `QuickNote_Template.md` / `todo_template.md`）
-- `.agents/skills/` — harness 技能目录（当前含 `vault-lint`），属于工具层，不参与笔记 MOC
+- `.agents/skills/` — harness 技能目录（当前含 `vault-lint`），属于工具层，不参与笔记 MOC；库内版本是权威版本，工作区加载副本须与之同步
 
 > **三层结构（LLM Wiki）**：原始来源 = `98.Raw/`（附件图片放 `99.Attachments/`）→ wiki = `00.`–`06.` 主题笔记 + 各 `MOC.md` → schema = 本文件。外部导入的原始材料先落 `98.Raw/`，消化后**原文保留**；会话内形成、值得归档的**完整答复同样先落 `98.Raw/`**，wiki 只放提纯版（原文与提纯版分离，`source` 指向 raw）；临时速记放根级 `quicknote.md`，消化后移除。三层必须闭合：**不允许 wiki 有提纯版而 `98.Raw/` 没有原文**。
 
-每个主分类内都有 `MOC.md`（内容地图），先读对应 MOC 再操作。`00.DailyLogs/` 为日期日志，不设 MOC。
+每个主分类内都有 `MOC.md`（内容地图），先读对应 MOC 再操作。`00.DailyLogs/` 为历史日期日志，不设 MOC。
 
 **MOC 分层规则**：主分类必须有 `MOC.md`；子目录在约 ≥10 篇或成为独立主题时设独立 MOC（当前 AI、Python、SQL、Linux），其余子目录由父 MOC 直接收录。父 MOC 已有子 MOC 时只链子 MOC，不再重复展开子目录笔记。
 
@@ -68,6 +69,8 @@
 
 - **语言**：笔记以简体中文为主，技术名词可保留英文
 - **新建笔记**：H1 用描述性标题（**鼓励与文件名一致，但不强制**；标题必须与内容相符、不误导）；主动链接相关已有笔记；健康类一律放 `05.Health/`
+- **命名**：新建文件与目录一律避免空格与特殊字符，多词用 `-` 或 `_`；历史带空格/特殊字符的文件与目录不批量改名，编辑时顺手处理。
+- **阅读笔记归属**：整本书、文章、访谈等阅读笔记保留在 `01.ReadingLogs/`；从阅读中提炼的可复用结论按主题写入 `02.`–`06.` 主题目录，并与对应阅读笔记互链；不迁移现有笔记。
 - **frontmatter**：统一使用 `tags` / `created` / `updated` / `status` / `source` 五键；tags 至少含一个 `type/*` 类型标签
 - **tag 体系**：`type/note`（普通笔记）、`type/quicknote`（快速捕获，`status: unread` 待消化，统一暂存根级 `quicknote.md`）、`type/log`（日期日志）、`type/todo`（待办清单，`status: active` 进行中 / `done` 已清空）；其余为主题词
 - **待办清单**：模板 `Templates/todo_template.md`；唯一活跃清单放根级 `todo.md`，项目型大任务才在 `06.Personal/` 下另建。条目行格式 `- [ ] 标题 ｜ P2 ｜ 截止 YYYY-MM-DD ｜ [[关联]]`（截止与关联可省略，优先级缺省 P2），状态由区块表达：`## 进行中`（doing）/ `## 待办`（todo）/ `## 归档`（done 勾选 `[x]`、dropped 标 `❌`）。不与 `00.DailyLogs/` 自动联动，需要时手动嵌入 `![[todo#待办]]`；完整流程见 `06.Personal/待办工作流.md`
